@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CEZOO Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#15171a;--muted:#777d86;--line:#e7e9ed;--green:#0c831f;--green2:#16a34a;--gsoft:#edf9ef;--red:#d92d20;--rsoft:#fff0ef;--amber:#b54708;--asoft:#fff7e8;--blue:#1d4ed8;--bsoft:#eff6ff;--dark:#111315;--shadow:0 8px 28px rgba(18,22,28,.06)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--dark);color:#fff;padding:24px 15px 18px;display:flex;flex-direction:column;z-index:80}.brandWrap{padding:0 11px 22px}.brand{font-family:Bungee,sans-serif;font-size:28px;color:#fff;letter-spacing:.4px}.brandSub{font-size:10px;color:#92979e;margin-top:2px}.nav{display:flex;flex-direction:column;gap:5px;overflow:auto}.navBtn{height:46px;border:0;border-radius:12px;padding:0 13px;background:transparent;color:#aeb3ba;display:flex;align-items:center;gap:12px;text-align:left;font-size:12px;font-weight:700}.navBtn i{width:18px;text-align:center}.navBtn span{flex:1}.navBtn.active,.navBtn:hover{background:#25282c;color:#fff}.badge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;font-size:9px}.sideFoot{margin-top:auto;padding:16px 10px 4px;color:#90959c;font-size:10px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b}.dot.online{background:#22c55e}.dot.error{background:#ef4444}.main{margin-left:245px;min-height:100vh}.topbar{height:82px;background:#fff;border-bottom:1px solid var(--line);padding:0 27px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:60}.topbar h1{margin:0;font-size:21px}.topbar p{margin:4px 0 0;color:var(--muted);font-size:10px}.topActions{margin-left:auto;display:flex;gap:8px}.iconBtn,.secondaryBtn,.primaryBtn,.dangerBtn{height:40px;border-radius:11px;font-weight:750;font-size:11px}.iconBtn{width:40px;border:1px solid var(--line);background:#fff}.secondaryBtn{border:1px solid var(--line);background:#fff;padding:0 13px}.primaryBtn{border:0;background:#111;color:#fff;padding:0 15px}.dangerBtn{border:1px solid #f1cccc;background:#fff;color:var(--red);padding:0 13px}.menuBtn{display:none}.content{padding:23px 27px 50px;max-width:1650px;margin:auto}.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;min-height:112px;box-shadow:var(--shadow)}.statTop{display:flex;justify-content:space-between;gap:8px}.statIcon{width:36px;height:36px;border-radius:11px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;color:#555}.stat span{display:block;color:var(--muted);font-size:9px;font-weight:700;margin-top:11px}.stat strong{display:block;font-size:22px;margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:var(--shadow)}.panelHeader{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}.panelHeader h2{margin:0;font-size:14px}.panelHeader p{margin:4px 0 0;color:var(--muted);font-size:9px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}.search{height:42px;min-width:230px;max-width:420px;flex:1;border:1px solid var(--line);border-radius:11px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px}.search i{color:#aaa;font-size:11px}.search input{width:100%;border:0;outline:0;font-size:11px;background:transparent}.select{height:42px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 11px;font-size:10px;font-weight:650;outline:0}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:850px;background:#fff}th{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;color:#8d9299;font-size:8px;text-transform:uppercase;letter-spacing:.45px}td{padding:12px;border-bottom:1px solid #f0f1f3;font-size:10px;vertical-align:middle}tr:last-child td{border-bottom:0}.status{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;font-size:8px;font-weight:800;text-transform:capitalize}.status.good{background:var(--gsoft);color:var(--green)}.status.warn{background:var(--asoft);color:var(--amber)}.status.bad{background:var(--rsoft);color:var(--red)}.status.info{background:var(--bsoft);color:var(--blue)}.miniBtn{height:31px;border-radius:9px;border:1px solid var(--line);background:#fff;padding:0 9px;font-size:9px;font-weight:750}.miniBtn.black{background:#111;color:#fff;border-color:#111}.miniBtn.red{color:var(--red);border-color:#efcecc}.money{font-weight:800}.muted{color:var(--muted)}.name strong{display:block;font-size:10px}.name span{display:block;font-size:8px;color:var(--muted);margin-top:3px}.productImg{width:42px;height:42px;border-radius:10px;background:#f5f5f5;object-fit:contain}.stockToggle{width:42px;height:24px;border-radius:999px;border:0;background:#d9dde2;padding:2px;transition:.2s}.stockToggle:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #999;transition:.2s}.stockToggle.on{background:#22c55e}.stockToggle.on:before{transform:translateX(18px)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.cardTop{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:13px;background:#f1f2f4;display:flex;align-items:center;justify-content:center;font-weight:800}.cardInfo{flex:1;min-width:0}.cardInfo strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cardInfo span{display:block;color:var(--muted);font-size:8px;margin-top:4px}.metaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}.meta{background:#f7f8f9;border-radius:10px;padding:9px}.meta span{display:block;color:#999;font-size:7px;text-transform:uppercase}.meta strong{display:block;margin-top:4px;font-size:9px;overflow-wrap:anywhere}.cardActions{display:flex;gap:7px;margin-top:12px}.cardActions button{flex:1}.storeHero{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.storeControl{min-height:230px;display:flex;flex-direction:column;justify-content:space-between}.bigState{font-size:27px;font-weight:800;margin-top:9px}.switch{width:64px;height:34px;border:0;border-radius:999px;padding:3px;background:#d5d8dc}.switch:before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #aaa;transition:.2s}.switch.on{background:#22c55e}.switch.on:before{transform:translateX(30px)}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:9px;font-weight:700;color:#666}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;font-size:10px;outline:0}.field textarea{min-height:90px;resize:vertical}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chartBox{height:260px}.activity{display:flex;flex-direction:column}.activityItem{display:flex;gap:10px;padding:11px 0;border-top:1px solid #f1f2f3}.activityItem:first-child{border-top:0}.activityIcon{width:34px;height:34px;border-radius:10px;background:#f2f3f5;display:flex;align-items:center;justify-content:center}.activityText{flex:1}.activityText strong{font-size:10px;display:block}.activityText p{font-size:9px;color:var(--muted);margin:4px 0 0;line-height:1.45}.activityText time{display:block;font-size:7px;color:#aaa;margin-top:4px}.empty{padding:36px 14px;text-align:center;color:#9a9da3;font-size:10px}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}.overlay.open{display:flex}.modal{width:min(680px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 70px rgba(0,0,0,.22)}.modalHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.modalHead h3{margin:0;font-size:15px}.modalHead p{margin:4px 0 0;color:var(--muted);font-size:9px}.closeBtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff}.modalFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;right:22px;bottom:22px;max-width:360px;background:#111;color:#fff;border-radius:12px;padding:12px 14px;font-size:10px;font-weight:650;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:300}.toast.show{opacity:1;transform:none}.toast.error{background:#b42318}.livePulse{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:9px;font-weight:700}.livePulse:before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.4);animation:pulse 1.6s infinite}@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media(max-width:1200px){.stats{grid-template-columns:repeat(3,1fr)!important}.cards,.deliveryRoster{grid-template-columns:repeat(2,1fr)}.reportSummary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0}.menuBtn{display:block}.content{padding:17px 14px 40px}.topbar{height:72px;padding:0 14px}.topbar p{display:none}.stats{grid-template-columns:repeat(2,1fr)!important}.grid2,.storeHero{grid-template-columns:1fr}.cards,.deliveryRoster{grid-template-columns:1fr}.formGrid{grid-template-columns:1fr}.topActions .secondaryBtn span{display:none}.toolbar>*{max-width:none}.search{min-width:100%}.barRow{grid-template-columns:minmax(90px,1fr) 1.4fr auto}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr!important;gap:8px}.stat{padding:13px;min-height:105px}.stat strong{font-size:19px}.topbar h1{font-size:17px}.content{padding-left:10px;padding-right:10px}.panel{padding:13px}.modal{padding:14px}.reportSummary{grid-template-columns:1fr 1fr}.riderStats{grid-template-columns:1fr 1fr}.reportControls{width:100%}.reportControls .select,.reportControls button{flex:1}.barRow{grid-template-columns:1fr auto}.barRow .progressTrack{grid-column:1/-1;grid-row:2}}
+
+.demandRank{display:inline-flex;width:28px;height:28px;border-radius:9px;background:#111;color:#fff;align-items:center;justify-content:center;font-size:9px;font-weight:800}.demandRank.hot{background:#dc2626}.demandRank.warm{background:#f59e0b}.progressTrack{height:7px;border-radius:999px;background:#eef0f2;overflow:hidden;min-width:110px}.progressFill{height:100%;background:#111;border-radius:999px}.kpiNote{font-size:8px;color:var(--muted);margin-top:5px;line-height:1.4}.deliveryRoster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.riderCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.riderHead{display:flex;gap:10px;align-items:center}.riderState{margin-left:auto}.riderStats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}.riderStat{background:#f7f8f9;border-radius:10px;padding:9px}.riderStat span{display:block;color:#999;font-size:7px;text-transform:uppercase}.riderStat strong{display:block;font-size:10px;margin-top:4px;overflow-wrap:anywhere}.dutyClock{font-variant-numeric:tabular-nums}.reportControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.reportBadge{padding:6px 9px;border-radius:999px;background:#f2f3f5;font-size:8px;font-weight:750;color:#555}.reportSectionTitle{margin:6px 0 13px;font-size:13px}.smallBars{display:flex;flex-direction:column;gap:9px}.barRow{display:grid;grid-template-columns:minmax(110px,1.2fr) 2fr auto;align-items:center;gap:10px;font-size:9px}.barLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.barValue{font-weight:800}.reportSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.summaryMini{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.summaryMini span{display:block;font-size:8px;color:var(--muted);font-weight:700}.summaryMini strong{display:block;margin-top:6px;font-size:15px}.dangerText{color:var(--red)}.goodText{color:var(--green)}
+
+
+.dispatchBox{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#f8f9fa}
+.dispatchHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dispatchHead strong{font-size:11px}.dispatchHead span{display:block;margin-top:3px;color:var(--muted);font-size:8px;line-height:1.45}
+.dispatchGrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.dispatchGrid .field{margin:0}.dispatchBtn{height:42px;min-width:110px;border:0;border-radius:11px;background:#111;color:#fff;font-size:10px;font-weight:800;padding:0 14px}
+.dispatchBtn:disabled{opacity:.45;cursor:not-allowed}
+.sendMiniBtn{border:0;background:#111;color:#fff;height:31px;padding:0 10px;border-radius:9px;font-size:9px;font-weight:800;white-space:nowrap}
+.sendMiniBtn.reassign{background:#eef1f4;color:#222}
+.dispatchPill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;background:#eef9f0;color:#0c831f;font-size:8px;font-weight:800}
+@media(max-width:700px){.dispatchGrid{grid-template-columns:1fr}.dispatchBtn{width:100%}}
+
+
+.inboxGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feedCard{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.feedHead{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.feedHead h3{margin:0;font-size:13px}.feedHead p{margin:4px 0 0;color:var(--muted);font-size:9px}
+.feedCount{min-width:27px;height:27px;padding:0 8px;border-radius:999px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}
+.feedList{max-height:650px;overflow:auto}.feedItem{padding:13px 15px;border-bottom:1px solid #f0f1f2}.feedItem:last-child{border-bottom:0}
+.feedItem strong{display:block;font-size:11px;line-height:1.45}.feedItem p{margin:5px 0 0;color:#555;font-size:9px;line-height:1.55;overflow-wrap:anywhere}
+.feedItem time{display:block;margin-top:6px;color:#999;font-size:8px;font-weight:650}.feedMeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.feedChip{padding:4px 7px;border-radius:999px;background:#f3f4f6;color:#666;font-size:8px;font-weight:750}
+.errorSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.errorCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.errorCard span{display:block;color:var(--muted);font-size:9px;font-weight:700}.errorCard strong{display:block;margin-top:7px;font-size:22px}
+.errorList{display:flex;flex-direction:column}.errorRow{padding:14px 16px;border-bottom:1px solid #f0f1f2;display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:13px;align-items:start}
+.errorRow:last-child{border-bottom:0}.errorSource{font-size:9px;font-weight:800;color:#b42318;overflow-wrap:anywhere}
+.errorMessage strong{display:block;font-size:10px;color:#333;line-height:1.5}.errorMessage p{margin:5px 0 0;color:#777;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.errorTime{font-size:8px;color:#999;white-space:nowrap}.errorEmpty{padding:42px 15px;text-align:center;color:#999;font-size:10px}
+@media(max-width:1050px){.inboxGrid{grid-template-columns:1fr}.errorSummary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.errorSummary{grid-template-columns:1fr 1fr}.errorRow{grid-template-columns:1fr}.errorTime{white-space:normal}}
+
+
+.demandProductCell{display:flex;align-items:center;gap:10px;min-width:210px}
+.demandProductImg{width:48px;height:48px;border-radius:11px;background:#f5f6f7;object-fit:contain;flex-shrink:0}
+.vendorHeaderActions{display:flex;align-items:center;gap:8px}
+.vendorEditBtn{height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:9px;font-weight:800}
+.vendorEditBtn:hover{background:#f7f8f9}
+.passwordWrap{position:relative}
+.passwordWrap input{padding-right:58px!important}
+.passwordToggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:9px;font-weight:800;color:#666}
+.vendorHint{padding:10px 11px;border-radius:10px;background:#f6f7f8;color:#73777e;font-size:8px;line-height:1.5;margin-top:10px}
+
+
+.reportSection{margin-top:16px}
+.reportSection .panel{margin:0}
+.reportSection + .reportSection{margin-top:18px}
+.reportTitleRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reportTitleRow .sectionTag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;background:#f3f4f6;color:#555;font-size:8px;font-weight:800}
+.orderActionStack{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.orderSendBtn{height:31px;padding:0 10px;border:0;border-radius:9px;background:#111;color:#fff;font-size:9px;font-weight:800;white-space:nowrap}
+.orderSendBtn:disabled{opacity:.5}
+.orderSendBtn i{margin-right:5px}
+.foodAllNotice{margin:0 0 12px;padding:10px 12px;border-radius:11px;background:#f6f8f7;color:#4b5650;font-size:9px;line-height:1.5}
+.reportProductCell{display:flex;align-items:center;gap:9px;min-width:220px}
+.reportProductImg{width:42px;height:42px;border-radius:10px;background:#f5f6f7;object-fit:contain;flex-shrink:0}
+@media(max-width:700px){.reportTitleRow{align-items:flex-start;flex-direction:column}}
+
+
+.kpiValueRow{display:flex;align-items:center;gap:8px;margin-top:5px}
+.kpiValueRow strong{margin-top:0!important;flex:1}
+.eyeToggle{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#666;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.eyeToggle:hover{background:#f7f8f9}
+.maskedValue{letter-spacing:2px;color:#8b9097}
+.growthGrid{display:grid;grid-template-columns:1fr;gap:16px}
+.growthHero{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.growthCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+.growthCard span{display:block;color:var(--muted);font-size:8px;font-weight:700}
+.growthCard strong{display:block;margin-top:6px;font-size:16px}
+.growthChartBox{height:320px}
+.growthRank{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:#111;color:#fff;font-size:8px;font-weight:800}
+@media(max-width:1000px){.growthHero{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.growthHero{grid-template-columns:1fr 1fr}.growthChartBox{height:260px}}
+
+
+.growthLoading{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:72px;
+  margin-top:14px;
+  border:1px dashed var(--line);
+  border-radius:13px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  background:#fafbfc
+}
+.growthLoading.show{display:flex}
+.growthSpinner{
+  width:18px;
+  height:18px;
+  border:2px solid #e2e5e8;
+  border-top-color:#111;
+  border-radius:50%;
+  animation:growthSpin .7s linear infinite
+}
+@keyframes growthSpin{to{transform:rotate(360deg)}}
+
+
+/* Order customer address / product media */
+.orderAddressCell{min-width:210px;max-width:300px}.orderAddressText{font-size:9px;line-height:1.45;color:#4f545b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mapArrowBtn{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;margin-top:6px}.mapArrowBtn:hover{background:#f5f6f7}.orderAddressBox{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:#f8f9fa;padding:12px;display:flex;align-items:center;gap:12px}.orderAddressBox .addressText{flex:1;min-width:0}.orderAddressBox .addressText span{display:block;color:var(--muted);font-size:8px;text-transform:uppercase;font-weight:800}.orderAddressBox .addressText strong{display:block;margin-top:5px;font-size:10px;line-height:1.55;overflow-wrap:anywhere}.orderDirectionBtn{width:40px;height:40px;border:0;border-radius:11px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}.orderItemRow{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #f1f2f3}.orderItemRow:first-child{border-top:0}.orderItemImage{width:54px;height:54px;border-radius:11px;border:1px solid var(--line);background:#f5f6f7;object-fit:contain;flex-shrink:0}.orderItemNoImage{width:54px;height:54px;border-radius:11px;border:1px solid var(--line);background:#f5f6f7;display:flex;align-items:center;justify-content:center;color:#aaa;flex-shrink:0}.orderItemInfo{flex:1;min-width:0}.orderItemInfo strong{display:block;font-size:10px;line-height:1.45}.orderItemInfo p{margin:4px 0 0;color:var(--muted);font-size:9px;line-height:1.45}.orderItemPrice{font-weight:800;font-size:11px;white-space:nowrap}
+
+/* Overview video card */
+.overviewDemandList{display:flex;flex-direction:column;gap:8px}.overviewDemandItem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #f0f1f3}.overviewDemandItem:first-child{border-top:0;padding-top:0}.overviewDemandRank{width:28px;height:28px;border-radius:9px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}.overviewDemandRank.top{background:#dc2626}.overviewDemandInfo{min-width:0}.overviewDemandInfo strong{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.overviewDemandInfo span{display:block;margin-top:4px;color:var(--muted);font-size:8px}.overviewDemandMetric{text-align:right;white-space:nowrap}.overviewDemandMetric strong{display:block;font-size:10px}.overviewDemandMetric span{display:block;color:var(--muted);font-size:8px;margin-top:3px}.overviewDemandBar{grid-column:2/4;height:5px;border-radius:999px;background:#eef0f2;overflow:hidden;margin-top:-3px}.overviewDemandBar i{display:block;height:100%;border-radius:999px;background:#111}@media(max-width:480px){.overviewDemandItem{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.overviewDemandRank{width:25px;height:25px}}
+
+/* =========================================
+   CEZOO ADMIN — SIDEBAR REMOVED + BOTTOM NAV
+========================================= */
+.sidebar{
+  display:none !important;
+}
+
+.main{
+  margin-left:0 !important;
+  width:100% !important;
+}
+
+.content{
+  padding-bottom:115px !important;
+}
+
+.cezooAdminBottomNav{
+  position:fixed;
+  left:50%;
+  bottom:max(12px, env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(calc(100% - 20px),680px);
+  min-height:68px;
+  padding:7px;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  background:rgba(255,255,255,.97);
+  border:1px solid #e8e6f2;
+  border-radius:22px;
+  box-shadow:0 10px 34px rgba(88,75,140,.15);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  z-index:190;
+}
+
+.cezooAdminBottomBtn{
+  flex:1;
+  min-width:0;
+  height:54px;
+  padding:5px 2px;
+  border:0;
+  border-radius:16px;
+  background:transparent;
+  color:#9295a1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-family:Inter,Arial,sans-serif;
+  font-size:7.5px;
+  font-weight:800;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:.18s ease;
+}
+
+.cezooAdminBottomBtn i{
+  font-size:16px;
+}
+
+.cezooAdminBottomBtn.active{
+  background:#f0edff;
+  color:#6d4aff;
+}
+
+.cezooAdminBottomBtn:active{
+  transform:scale(.96);
+}
+
+@media(max-width:850px){
+  .menuBtn{
+    display:none !important;
+  }
+
+  .topbar{
+    padding-left:14px;
+  }
+}
+
+@media(max-width:520px){
+  .cezooAdminBottomNav{
+    width:calc(100% - 14px);
+    bottom:max(7px, env(safe-area-inset-bottom));
+    min-height:64px;
+    padding:6px 4px;
+    border-radius:20px;
+  }
+
+  .cezooAdminBottomBtn{
+    height:51px;
+    font-size:6.7px;
+    gap:4px;
+  }
+
+  .cezooAdminBottomBtn i{
+    font-size:15px;
+  }
+}
+
+
+/* Requested overview cleanup */
+#overviewPage > .stats > .stat:nth-child(3),
+#overviewPage > .stats > .stat:nth-child(4){
+  display:none !important;
+}
+#overviewPage > .stats{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+
+/* Top header = CEZOO brand only */
+#pageTitle{
+  font-family:Bungee,sans-serif !important;
+  color:#6d4aff !important;
+  font-size:24px !important;
+  letter-spacing:.3px !important;
+}
+#pageSub{display:none !important}
+
+/* Top-demand product image */
+.overviewDemandItem{
+  grid-template-columns:34px 46px minmax(0,1fr) auto !important;
+}
+.overviewDemandImg{
+  width:44px;
+  height:44px;
+  border-radius:11px;
+  border:1px solid #eceef2;
+  background:#f7f8fa;
+  object-fit:contain;
+}
+.overviewDemandNoImg{
+  width:44px;
+  height:44px;
+  border-radius:11px;
+  border:1px solid #eceef2;
+  background:#f7f8fa;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#a0a4ad;
+}
+.overviewDemandBar{
+  grid-column:3/5 !important;
+}
+@media(max-width:700px){
+  #overviewPage > .stats{grid-template-columns:1fr 1fr !important}
+  .overviewDemandItem{grid-template-columns:27px 42px minmax(0,1fr) auto !important;gap:7px !important}
+  .overviewDemandImg,.overviewDemandNoImg{width:40px;height:40px}
+  .overviewDemandBar{grid-column:3/5 !important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brandWrap"><div class="brand">CEZOO</div><div class="brandSub">ADMIN CONTROL CENTER</div></div>
+  <nav class="nav">
+    <button class="navBtn active" data-page="overview"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></button>
+    <button class="navBtn" data-page="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span><b class="badge" id="ordersBadge">0</b></button>
+    <button class="navBtn" data-page="stores"><i class="fa-solid fa-store"></i><span>Stores</span></button>
+    <button class="navBtn" data-page="vendors"><i class="fa-solid fa-shop"></i><span>Vendors</span></button>
+    <button class="navBtn" data-page="products"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span><b class="badge" id="oosBadge">0</b></button>
+    <button class="navBtn" data-page="demand"><i class="fa-solid fa-fire"></i><span>Demand</span></button>
+    <button class="navBtn" data-page="delivery"><i class="fa-solid fa-motorcycle"></i><span>Delivery</span></button>
+    <button class="navBtn" data-page="reports"><i class="fa-solid fa-chart-line"></i><span>Reports</span></button>
+    <button class="navBtn" data-page="inbox"><i class="fa-solid fa-inbox"></i><span>Requests & Issues</span><b class="badge" id="inboxBadge">0</b></button>
+<button class="navBtn" data-page="errors"><i class="fa-solid fa-triangle-exclamation"></i><span>Errors</span><b class="badge" id="errorBadge">0</b></button>
+<button class="navBtn" data-page="notifications"><i class="fa-regular fa-bell"></i><span>Notifications</span><b class="badge" id="notifBadge">0</b></button>
+  </nav>
+  <div class="sideFoot"><span class="dot" id="connDot"></span><span id="connText">Connecting…</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="iconBtn menuBtn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+  <div><h1 id="pageTitle">CEZOO</h1><p id="pageSub"></p></div>
+  <div class="topActions"><button class="secondaryBtn" id="notifyPermission"><i class="fa-regular fa-bell"></i> <span>Enable alerts</span></button></div>
+</header>
+<div class="content">
+<section class="page active" id="overviewPage">
+  <div class="stats">
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-receipt"></i></div><span class="livePulse">LIVE</span></div><span>Total orders</span><div class="kpiValueRow"><strong id="stOrders">0</strong><button class="eyeToggle" data-kpi-eye="orders" title="Show/Hide"><i class="fa-solid fa-eye"></i></button></div></div>
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-indian-rupee-sign"></i></div></div><span>Total revenue</span><div class="kpiValueRow"><strong id="stRevenue">₹0</strong><button class="eyeToggle" data-kpi-eye="revenue" title="Show/Hide"><i class="fa-solid fa-eye"></i></button></div></div>
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-users"></i></div></div><span>Total users</span><strong id="stUsers">0</strong></div>
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-shop"></i></div></div><span>Vendors</span><strong id="stVendors">0</strong></div>
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-box"></i></div></div><span>Products</span><strong id="stProducts">0</strong></div>
+    <div class="stat"><div class="statTop"><div class="statIcon"><i class="fa-solid fa-triangle-exclamation"></i></div></div><span>Out of stock</span><strong id="stOos">0</strong></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panelHeader"><div><h2>Recent Orders</h2><p>Newest customer orders from cash and UPI</p></div><button class="miniBtn" data-go="orders">View all</button></div><div id="recentOrders"></div></div>
+    <div class="panel">
+      <div class="panelHeader">
+        <div><h2>Product Demand Intelligence</h2><p>Top 10 products from actual Cash + UPI order items</p></div>
+        <button class="miniBtn" data-go="demand">View all</button>
+      </div>
+      <div id="overviewTopDemand" class="overviewDemandList"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panelHeader"><div><h2>7 Day Sales</h2><p>Revenue from customer order tables</p></div></div><div class="chartBox"><canvas id="salesChart"></canvas></div></div>
+    <div class="panel"><div class="panelHeader"><div><h2>Order Health</h2><p>Current order status distribution</p></div></div><div class="chartBox"><canvas id="statusChart"></canvas></div></div>
+  </div>
+</section>
+
+<section class="page" id="ordersPage">
+  <div class="panel"><div class="panelHeader"><div><h2>All Customer Orders</h2><p>Cash + UPI. Updates appear automatically without page refresh.</p></div></div>
+    <div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="orderSearch" placeholder="Search order, customer or mobile"></div><select class="select" id="orderPayment"><option value="all">All payments</option><option value="cash">Cash</option><option value="upi">UPI</option></select><select class="select" id="orderStatus"><option value="all">All statuses</option><option>pending</option><option>packed</option><option>accepted</option><option>picked_up</option><option>on_the_way</option><option>delivered</option><option>cancelled</option></select></div>
+    <div class="tableWrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Address</th><th>Payment</th><th>Total</th><th>Status</th><th>Vendor</th><th>Delivery Boy</th><th>Delivery</th><th>Date</th><th>Manage</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="storesPage">
+  <div class="storeHero">
+    <div class="panel storeControl"><div><div class="panelHeader"><div><h2>CEZOO Customer App Status</h2><p>Controls public status through cezoo_status_bar row ID 1</p></div><button class="switch" id="appOpenSwitch" aria-label="Toggle app"></button></div><div class="bigState" id="appStateText">Checking…</div><p class="muted" style="font-size:10px;line-height:1.6" id="appStateMessage">Loading current status</p></div><div class="toolbar"><select class="select" id="appStatusType"><option value="note">Note</option><option value="rain">Rain</option><option value="closed">Closed</option><option value="launching">Launching</option></select><button class="primaryBtn" id="saveAppStatus">Save status</button></div></div>
+    <div class="panel"><div class="panelHeader"><div><h2>Status Message</h2><p>Message shown from the status table when supported by the app</p></div></div><div class="field"><label>Message</label><textarea id="appStatusMessage" placeholder="Enter customer-facing status message"></textarea></div></div>
+  </div>
+  <div class="panel"><div class="panelHeader"><div><h2>Vendor / Store Availability</h2><p>Open, close or activate stores from the vendors table</p></div></div><div id="storeCards" class="cards"></div></div>
+</section>
+
+<section class="page" id="vendorsPage">
+  <div class="panel"><div class="panelHeader"><div><h2>Vendors</h2><p>public.vendors and matching vendor_login accounts</p></div><button class="primaryBtn" id="addVendorBtn"><i class="fa-solid fa-plus"></i> Add vendor</button></div><div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="vendorSearch" placeholder="Search vendor or mobile"></div></div><div id="vendorCards" class="cards"></div></div>
+</section>
+
+<section class="page" id="productsPage">
+  <div class="panel"><div class="panelHeader"><div><h2>Product Management</h2><p>All CEZOO product tables. Stock, price and quantity update live.</p></div><button class="primaryBtn" id="addProductBtn"><i class="fa-solid fa-plus"></i> Add product</button></div>
+    <div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="productSearch" placeholder="Search product, ID or vendor"></div><select class="select" id="productTableFilter"><option value="all">All product tables</option></select><select class="select" id="productStockFilter"><option value="all">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select></div>
+    <div class="tableWrap"><table><thead><tr><th>Product</th><th>Table</th><th>Vendor</th><th>Price</th><th>Quantity</th><th>Stock</th><th>Manage</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page" id="demandPage">
+  <div class="stats" style="grid-template-columns:repeat(5,1fr)">
+    <div class="stat"><span>Top product</span><strong id="dmTopProduct" style="font-size:14px">—</strong><div class="kpiNote" id="dmTopProductSub">0 units</div></div>
+    <div class="stat"><span>Units ordered</span><strong id="dmUnits">0</strong><div class="kpiNote">Selected report period</div></div>
+    <div class="stat"><span>Unique products sold</span><strong id="dmUnique">0</strong><div class="kpiNote">Products with demand</div></div>
+    <div class="stat"><span>Highest demand store</span><strong id="dmTopVendor" style="font-size:14px">—</strong><div class="kpiNote" id="dmTopVendorSub">0 units</div></div>
+    <div class="stat"><span>Out-of-stock demand</span><strong id="dmOosDemand">0</strong><div class="kpiNote">Ordered products currently unavailable</div></div>
+  </div>
+  <div class="panel"><div class="panelHeader"><div><h2>Product Demand Intelligence</h2><p>Calculated from actual order item quantities across Cash + UPI orders</p></div><div class="reportControls"><select class="select reportPeriod"><option value="today">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="all">All time</option></select><span class="reportBadge">Live</span></div></div>
+    <div class="tableWrap"><table><thead><tr><th>Rank</th><th>Product</th><th>Category / Table</th><th>Vendor</th><th>Units</th><th>Orders</th><th>Sales value</th><th>Demand share</th><th>Current stock</th></tr></thead><tbody id="demandBody"></tbody></table></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panelHeader"><div><h2>Demand by Product Table</h2><p>Which catalog/category is selling most</p></div></div><div id="demandTableBars" class="smallBars"></div></div>
+    <div class="panel"><div class="panelHeader"><div><h2>Products Needing Attention</h2><p>High-demand items that are currently out of stock</p></div></div><div id="demandAttention"></div></div>
+  </div>
+</section>
+
+<section class="page" id="deliveryPage">
+  <div class="stats" style="grid-template-columns:repeat(6,1fr)"><div class="stat"><span>Applications</span><strong id="dvApps">0</strong></div><div class="stat"><span>Approved partners</span><strong id="dvApproved">0</strong></div><div class="stat"><span>On duty / active</span><strong id="dvOnDuty">0</strong></div><div class="stat"><span>Active deliveries</span><strong id="dvActive">0</strong></div><div class="stat"><span>Delivered</span><strong id="dvDelivered">0</strong></div><div class="stat"><span>Total rider earnings</span><strong id="dvEarnings">₹0</strong></div></div>
+  <div class="panel"><div class="panelHeader"><div><h2>Delivery Partner Control Center</h2><p>Every approved rider, duty status, active order, completed orders, earnings and last activity</p></div><div class="search" style="max-width:300px"><i class="fa-solid fa-magnifying-glass"></i><input id="riderSearch" placeholder="Search rider or mobile"></div></div><div id="deliveryRoster" class="deliveryRoster"></div></div>
+  <div class="panel"><div class="panelHeader"><div><h2>Delivery Orders</h2><p>Admin can update rider delivery status and sync the customer order status</p></div><div class="reportControls"><select class="select" id="deliveryStatusFilter"><option value="all">All statuses</option><option value="assigned">Assigned</option><option value="accepted">Accepted</option><option value="picked_up">Picked up</option><option value="on_the_way">On the way</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div></div><div class="tableWrap"><table><thead><tr><th>Order</th><th>Partner</th><th>Payment</th><th>Status</th><th>Duty</th><th>Earnings</th><th>Last activity</th><th>Manage</th></tr></thead><tbody id="deliveryBody"></tbody></table></div></div>
+  <div class="panel"><div class="panelHeader"><div><h2>Delivery Partner Applications</h2><p>Approve or reject applications</p></div></div><div id="applicationCards" class="cards"></div></div>
+</section>
+
+<section class="page" id="reportsPage">
+  <div class="panel"><div class="panelHeader"><div><h2>Complete Business Report</h2><p>Orders, revenue, products, vendors and delivery performance in one place</p></div><div class="reportControls"><select class="select reportPeriod"><option value="today">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="all">All time</option></select><button class="secondaryBtn" id="exportReportBtn"><i class="fa-solid fa-download"></i> Export CSV</button></div></div><div class="reportSummary"><div class="summaryMini"><span>Total orders</span><strong id="rpOrders">0</strong></div><div class="summaryMini"><span>Total revenue</span><strong id="rpRevenue">₹0</strong></div><div class="summaryMini"><span>Items sold</span><strong id="rpItems">0</strong></div><div class="summaryMini"><span>Delivery success</span><strong id="rpSuccess">0%</strong></div></div></div>
+  <div class="stats"><div class="stat"><span>Delivered</span><strong id="rpDelivered">0</strong></div><div class="stat"><span>Cancelled</span><strong id="rpCancelled">0</strong></div><div class="stat"><span>Cash revenue</span><strong id="rpCash">₹0</strong></div><div class="stat"><span>UPI revenue</span><strong id="rpUpi">₹0</strong></div><div class="stat"><span>Average order</span><strong id="rpAov">₹0</strong></div><div class="stat"><span>Delivery earnings</span><strong id="rpDeliveryEarn">₹0</strong></div></div>
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div class="reportTitleRow"><div><h2>Vendor Performance</h2><p>Orders, units and product value by vendor</p></div><span class="sectionTag">Vendors</span></div></div><div class="tableWrap"><table><thead><tr><th>Vendor</th><th>Orders</th><th>Items</th><th>Product value</th></tr></thead><tbody id="vendorReportBody"></tbody></table></div></div></div>
+
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div class="reportTitleRow"><div><h2>Catalog Health</h2><p>Catalog size, available stock and out-of-stock health by product table</p></div><span class="sectionTag">Catalog</span></div></div><div class="tableWrap"><table><thead><tr><th>Table</th><th>Products</th><th>In stock</th><th>Out</th><th>Stock health</th></tr></thead><tbody id="tableReportBody"></tbody></table></div></div></div>
+
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div class="reportTitleRow"><div><h2>Top Demand Products</h2><p>Best-selling products in the selected report period</p></div><span class="sectionTag">Demand</span></div></div><div class="tableWrap"><table><thead><tr><th>Product</th><th>Units</th><th>Orders</th><th>Value</th></tr></thead><tbody id="reportDemandBody"></tbody></table></div></div></div>
+
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div class="reportTitleRow"><div><h2>Delivery Partner Performance</h2><p>Completed deliveries, active workload, earnings and latest duty information</p></div><span class="sectionTag">Delivery</span></div></div><div class="tableWrap"><table><thead><tr><th>Partner</th><th>Delivered</th><th>Active</th><th>Earnings</th><th>Latest duty</th></tr></thead><tbody id="riderReportBody"></tbody></table></div></div></div>
+
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div><h2>Order Status Breakdown</h2><p>Current order funnel</p></div></div><div id="statusReportBars" class="smallBars"></div></div></div>
+
+  <div class="reportSection"><div class="panel"><div class="panelHeader"><div><h2>Payment Mix</h2><p>Cash vs UPI order contribution</p></div></div><div id="paymentReportBars" class="smallBars"></div></div></div>
+
+  <div class="reportSection">
+    <div class="panel">
+      <div class="panelHeader">
+        <div class="reportTitleRow">
+          <div>
+            <h2>Growth Report</h2>
+            <p>Daily performance from the first recorded order until today</p>
+          </div>
+          <span class="sectionTag">All-time growth</span>
+        </div>
+      </div>
+
+      <div class="growthHero">
+        <div class="growthCard"><span>First order date</span><strong id="grFirstDate">—</strong></div>
+        <div class="growthCard"><span>Total active days</span><strong id="grDays">0</strong></div>
+        <div class="growthCard"><span>Best order day</span><strong id="grBestDay">—</strong></div>
+        <div class="growthCard"><span>Most orders in one day</span><strong id="grBestOrders">0</strong></div>
+        <div class="growthCard"><span>Best revenue day</span><strong id="grBestRevenue">₹0</strong></div>
+      </div>
+
+      <div class="growthLoading" id="growthLoading">
+        <span class="growthSpinner"></span>
+        <span>Calculating complete order growth…</span>
+      </div>
+
+      <div class="growthChartBox" id="growthChartBox" style="margin-top:16px">
+        <canvas id="growthChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="reportSection">
+    <div class="panel">
+      <div class="panelHeader">
+        <div>
+          <h2>Top Order Days</h2>
+          <p>Days ranked by the highest number of customer orders</p>
+        </div>
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Date</th><th>Orders</th><th>Revenue</th><th>Delivered</th><th>Cancelled</th></tr></thead>
+          <tbody id="growthTopDaysBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="page" id="inboxPage">
+<div class="inboxGrid">
+<div class="feedCard"><div class="feedHead"><div><h3>Product Suggestions</h3><p>Customer requested products</p></div><span class="feedCount" id="suggestionsCount">0</span></div><div class="feedList" id="suggestionsList"></div></div>
+<div class="feedCard"><div class="feedHead"><div><h3>Reported Issues</h3><p id="issuesSourceLabel">Last 12 hours only</p></div><span class="feedCount" id="issuesCount">0</span></div><div class="feedList" id="issuesList"></div></div>
+<div class="feedCard"><div class="feedHead"><div><h3>Food Business Registrations</h3><p id="foodSourceLabel">All records · no time limit</p></div><span class="feedCount" id="registrationsCount">0</span></div><div class="foodAllNotice"><i class="fa-solid fa-infinity"></i> Showing complete registration history. The 12-hour filter applies only to Reported Issues.</div><div class="feedList" id="registrationsList"></div></div>
+</div>
+</section>
+<section class="page" id="errorsPage">
+<div class="errorSummary">
+<div class="errorCard"><span>Total captured</span><strong id="errorTotal">0</strong></div>
+<div class="errorCard"><span>Supabase / SQL</span><strong id="errorSql">0</strong></div>
+<div class="errorCard"><span>JavaScript</span><strong id="errorJs">0</strong></div>
+<div class="errorCard"><span>Latest error</span><strong id="errorLatest" style="font-size:11px">None</strong></div>
+</div>
+<div class="panel noPad"><div class="panelHeader" style="padding:16px;margin:0;border-bottom:1px solid var(--line)"><div><h2>System Errors</h2><p>Missing tables/columns, RLS, SQL, realtime and JavaScript errors</p></div><button class="dangerBtn" id="clearErrors">Clear errors</button></div><div class="errorList" id="errorsList"></div></div>
+</section>
+
+<section class="page" id="notificationsPage">
+  <div class="panel"><div class="panelHeader"><div><h2>Notifications</h2><p>New orders, status changes, vendor/product updates and delivery activity</p></div><button class="dangerBtn" id="clearNotifications">Clear</button></div><div id="notificationsList" class="activity"></div></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="overlay" id="editProductModal"><div class="modal"><div class="modalHead"><div><h3>Edit Product</h3><p id="editProductSub"></p></div><button class="closeBtn" data-close="editProductModal"><i class="fa-solid fa-xmark"></i></button></div><div class="formGrid"><div class="field"><label>Price</label><input id="editPrice"></div><div class="field"><label>Quantity / Unit</label><input id="editQty"></div></div><div class="field" style="margin-top:10px"><label>Advanced row JSON (existing columns only recommended)</label><textarea id="editProductJson" style="min-height:230px;font-family:monospace"></textarea></div><div class="modalFoot"><button class="secondaryBtn" data-close="editProductModal">Cancel</button><button class="primaryBtn" id="saveProductEdit">Save changes</button></div></div></div>
+
+<div class="overlay" id="addProductModal"><div class="modal"><div class="modalHead"><div><h3>Add Product</h3><p>Select the exact table and insert a JSON row matching that table schema.</p></div><button class="closeBtn" data-close="addProductModal"><i class="fa-solid fa-xmark"></i></button></div><div class="field"><label>Product table</label><select id="addProductTable"></select></div><div class="field" style="margin-top:10px"><label>Row JSON</label><textarea id="addProductJson" style="min-height:260px;font-family:monospace">{
+  "product_name": "",
+  "price": 0,
+  "vendor_id": null
+}</textarea></div><div class="modalFoot"><button class="secondaryBtn" data-close="addProductModal">Cancel</button><button class="primaryBtn" id="insertProduct">Add product</button></div></div></div>
+
+<div class="overlay" id="addVendorModal"><div class="modal"><div class="modalHead"><div><h3>Add Vendor</h3><p>Creates a row in public.vendors. Add only columns your current table supports.</p></div><button class="closeBtn" data-close="addVendorModal"><i class="fa-solid fa-xmark"></i></button></div><div class="formGrid"><div class="field"><label>Vendor name</label><input id="newVendorName"></div><div class="field"><label>Mobile</label><input id="newVendorMobile" inputmode="numeric"></div></div><div class="field" style="margin-top:10px"><label>Status</label><select id="newVendorStatus"><option>active</option><option>open</option><option>closed</option><option>inactive</option></select></div><div class="modalFoot"><button class="secondaryBtn" data-close="addVendorModal">Cancel</button><button class="primaryBtn" id="insertVendor">Add vendor</button></div></div></div>
+
+<div class="overlay" id="orderModal"><div class="modal"><div class="modalHead"><div><h3>Manage Order</h3><p id="orderModalSub"></p></div><button class="closeBtn" data-close="orderModal"><i class="fa-solid fa-xmark"></i></button></div><div id="orderDetail"></div><div class="field" style="margin-top:12px"><label>Order status</label><select id="manageOrderStatus"><option>pending</option><option>packed</option><option>accepted</option><option>picked_up</option><option>on_the_way</option><option>delivered</option><option>cancelled</option></select></div><div class="modalFoot"><button class="secondaryBtn" data-close="orderModal">Close</button><button class="primaryBtn" id="saveOrderStatus">Update status</button></div></div></div>
+
+
+<div class="overlay" id="deliveryModal"><div class="modal">
+  <div class="modalHead">
+    <div><h3>Manage Delivery</h3><p id="deliveryModalSub"></p></div>
+    <button class="closeBtn" data-close="deliveryModal"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="deliveryDetail"></div>
+
+  <div class="dispatchBox">
+    <div class="dispatchHead">
+      <div>
+        <strong>Send order to delivery boy</strong>
+        <span>Approved riders are ranked using current duty and active-order information. Busy riders are still visible for manual selection.</span>
+      </div>
+      <span class="dispatchPill"><i class="fa-solid fa-bolt"></i> Live dispatch</span>
+    </div>
+    <div class="dispatchGrid">
+      <div class="field">
+        <label>Select delivery partner</label>
+        <select id="dispatchPartnerSelect"></select>
+      </div>
+      <button class="dispatchBtn" id="dispatchDeliveryBtn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+    </div>
+  </div>
+
+  <div class="formGrid" style="margin-top:12px">
+    <div class="field">
+      <label>Delivery status</label>
+      <select id="manageDeliveryStatus">
+        <option value="assigned">assigned</option>
+        <option value="accepted">accepted</option>
+        <option value="picked_up">picked_up</option>
+        <option value="on_the_way">on_the_way</option>
+        <option value="delivered">delivered</option>
+        <option value="cancelled">cancelled</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Current partner</label>
+      <input id="manageDeliveryPartner" disabled>
+    </div>
+  </div>
+  <div class="modalFoot">
+    <button class="secondaryBtn" data-close="deliveryModal">Close</button>
+    <button class="primaryBtn" id="saveDeliveryStatus">Update delivery status</button>
+  </div>
+</div></div>
+
+
+<div class="overlay" id="vendorManageModal">
+  <div class="modal">
+    <div class="modalHead">
+      <div>
+        <h3 id="vendorModalTitle">Manage Vendor</h3>
+        <p id="vendorModalSub">Edit vendor account and store availability</p>
+      </div>
+      <button class="closeBtn" data-close="vendorManageModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="formGrid">
+      <div class="field">
+        <label>Vendor / Store Name</label>
+        <input id="vendorEditName" placeholder="Vendor name">
+      </div>
+
+      <div class="field">
+        <label>Mobile Number</label>
+        <input id="vendorEditMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="passwordWrap">
+          <input id="vendorEditPassword" type="password" placeholder="Vendor login password">
+          <button class="passwordToggle" id="vendorPasswordToggle" type="button">Show</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Store Availability</label>
+        <select id="vendorEditStatus">
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="vendorHint">
+      Vendor products use <b>vendors.id</b>, while login/profile uses <b>vendor_login.id</b>. Admin keeps both linked by the vendor mobile number.
+    </div>
+
+    <div class="modalFoot">
+      <button class="secondaryBtn" data-close="vendorManageModal">Close</button>
+      <button class="primaryBtn" id="saveVendorBtn"><i class="fa-solid fa-check"></i> Save Vendor</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="cezooAdminBottomNav" id="cezooAdminBottomNav" aria-label="Admin navigation">
+  <button class="cezooAdminBottomBtn active" type="button" data-bottom-page="overview">
+    <i class="fa-solid fa-chart-pie"></i><span>Overview</span>
+  </button>
+  <button class="cezooAdminBottomBtn" type="button" data-bottom-page="orders">
+    <i class="fa-solid fa-receipt"></i><span>Orders</span>
+  </button>
+  <button class="cezooAdminBottomBtn" type="button" data-bottom-page="products">
+    <i class="fa-solid fa-box-open"></i><span>Products</span>
+  </button>
+  <button class="cezooAdminBottomBtn" type="button" data-bottom-page="vendors">
+    <i class="fa-solid fa-shop"></i><span>Vendors</span>
+  </button>
+  <button class="cezooAdminBottomBtn" type="button" data-bottom-page="demand">
+    <i class="fa-solid fa-fire"></i><span>Demand</span>
+  </button>
+  <button class="cezooAdminBottomBtn" type="button" data-bottom-page="delivery">
+    <i class="fa-solid fa-motorcycle"></i><span>Delivery Boys</span>
+  </button>
+</nav>
+
+<script>
+const SUPABASE_URL="https://ycqwdeiykbkfmmlpgdzd.supabase.co";
+const SUPABASE_KEY="sb_publishable_-4RzQVudUy_VsvSpHTxNfg_hrdsQW0j";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const PRODUCT_TABLES=["restaurant_food_items","food_items","icecreams","cakes","cezoocafe","cezoogroceries","fresh_products","juttigastore","cool_drinks_products","vegetable_products","fruit_products","gsr_products","vijaya_lakshmi_products"];
+const ORDER_TABLES=[{table:"cash_delivery_orders",payment:"cash",delivery:"delivery_cash_orders"},{table:"upi_orders",payment:"upi",delivery:"delivery_upi_orders"}];
+const DELIVERY_TABLES=[{table:"delivery_cash_orders",payment:"cash"},{table:"delivery_upi_orders",payment:"upi"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+const INVALID_LEGACY_PRODUCT_TABLES=new Set([]);
+const state={orders:[],delivery:[],vendors:[],vendorLogins:[],products:[],applications:[],users:[],statusBar:null,
+productSuggestions:[],reportedIssues:[],foodRegistrations:[],
+reportedIssuesTable:null,foodRegistrationsTable:null,
+notifications:JSON.parse(localStorage.getItem("cezoo_full_admin_notifications")||"[]"),
+errors:JSON.parse(localStorage.getItem("cezoo_admin_errors")||"[]"),channels:[],loaded:false};
+state.errors=(state.errors||[]).filter(e=>!(INVALID_LEGACY_PRODUCT_TABLES.has(clean(e.source))&&clean(e.code)==="PGRST205"));
+localStorage.setItem("cezoo_admin_errors",JSON.stringify(state.errors));
+
+let editingProduct=null,editingOrder=null,editingDelivery=null,salesChart=null,statusChart=null,growthChart=null,toastTimer=null;
+function esc(v){return String(v??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]))}
+function clean(v){return String(v??"").trim()} function mobile(v){return clean(v).replace(/\D/g,"").slice(-10)};
+function money(v){const n=Number(v||0);return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2})}
+function date(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}
+function toast(msg,error=false){const el=$("#toast");el.textContent=msg;el.className="toast show"+(error?" error":"");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className="toast",3500)}
+
+const KPI_VISIBILITY={
+ orders:localStorage.getItem("cezoo_kpi_orders_visible")!=="0",
+ revenue:localStorage.getItem("cezoo_kpi_revenue_visible")!=="0"
+};
+function renderKpiPrivacy(){
+ const ordersEl=$("#stOrders"), revenueEl=$("#stRevenue");
+ if(ordersEl){
+   const raw=ordersEl.dataset.raw||ordersEl.textContent||"0";
+   ordersEl.textContent=KPI_VISIBILITY.orders?raw:"•••";
+   ordersEl.classList.toggle("maskedValue",!KPI_VISIBILITY.orders);
+ }
+ if(revenueEl){
+   const raw=revenueEl.dataset.raw||revenueEl.textContent||"₹0";
+   revenueEl.textContent=KPI_VISIBILITY.revenue?raw:"••••••";
+   revenueEl.classList.toggle("maskedValue",!KPI_VISIBILITY.revenue);
+ }
+ $$("[data-kpi-eye]").forEach(btn=>{
+   const key=btn.dataset.kpiEye;
+   const visible=KPI_VISIBILITY[key];
+   btn.innerHTML=`<i class="fa-solid ${visible?"fa-eye":"fa-eye-slash"}"></i>`;
+ });
+}
+function toggleKpiPrivacy(key){
+ KPI_VISIBILITY[key]=!KPI_VISIBILITY[key];
+ localStorage.setItem(`cezoo_kpi_${key}_visible`,KPI_VISIBILITY[key]?"1":"0");
+ renderKpiPrivacy();
+}
+
+function setConn(status,text){$("#connDot").className="dot "+status;$("#connText").textContent=text}
+function rowStatus(o){return clean(o.order_status??o.status??o.delivery_status??"pending").toLowerCase()}
+function statusClass(v){v=clean(v).toLowerCase();if(["delivered","approved","active","open","available","in_stock","packed"].includes(v))return "good";if(["cancelled","canceled","rejected","inactive","closed","out_of_stock","unavailable"].includes(v))return "bad";if(["accepted","picked_up","on_the_way","assigned"].includes(v))return "info";return "warn"}
+function orderTotal(o){
+ const raw=o.total_amount??o.final_amount??o.grand_total??o.amount??o.total??o.payable_amount??o.order_total??0;
+ if(typeof raw==="number")return Number.isFinite(raw)?raw:0;
+ const n=Number(String(raw??0).replace(/[^0-9.-]/g,""));
+ return Number.isFinite(n)?n:0;
+}
+
+function orderItemTotal(o){
+ const direct=Number(o.item_total??o.items_total??o.product_total??o.products_total??o.subtotal??0)||0;
+ if(direct>0)return direct;
+ return parseItems(o).reduce((sum,i)=>{
+   const qty=Number(i.qty??i.quantity??i.ordered_qty??1)||1;
+   const price=Number(i.discount_price??i.price??i.unit_price??i.selling_price??i.total_price??0)||0;
+   return sum+(price*qty);
+ },0);
+}
+
+function orderLowCartFee(o){
+ const saved=Number(o.low_cart_fee??0)||0;
+ if(saved>0)return saved;
+
+ const total=orderItemTotal(o);
+ if(total<=0)return 0;
+ if(total<=30)return 40;
+ if(total<=60)return 30;
+ if(total<=90)return 25;
+ if(total<=120)return 20;
+ if(total<=150)return 15;
+ if(total<180)return 10;
+ return 0;
+}
+function orderId(o){return clean(o.order_id??o.id??o.order_number??"")}
+function customerName(o){return clean(o.user_name??o.customer_name??o.name??"Customer")}
+function customerMobile(o){return clean(o.user_mobile??o.customer_mobile??o.mobile??o.phone??"")}
+function customerAddress(o){
+ const direct=clean(o.delivery_address??o.customer_address??o.full_address??o.address??o.user_address??o.shipping_address??o.drop_address??o.delivery_location??o.location_address??"");
+ if(direct)return direct;
+ const parts=[o.house_no,o.house_number,o.flat_no,o.flat_number,o.address_line1,o.address_line_1,o.street,o.area,o.locality,o.landmark,o.city,o.district,o.state,o.pincode,o.pin_code].map(clean).filter(Boolean);
+ return [...new Set(parts)].join(", ");
+}
+function orderCoords(o){
+ const lat=Number(o.latitude??o.lat??o.delivery_latitude??o.delivery_lat??o.customer_latitude??o.customer_lat??o.user_latitude??o.user_lat??o.drop_latitude??o.drop_lat);
+ const lng=Number(o.longitude??o.lng??o.lon??o.delivery_longitude??o.delivery_lng??o.delivery_lon??o.customer_longitude??o.customer_lng??o.user_longitude??o.user_lng??o.drop_longitude??o.drop_lng);
+ return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat,lng}:null;
+}
+function orderDirectionsUrl(o){
+ const c=orderCoords(o);
+ const dest=c?`${c.lat},${c.lng}`:customerAddress(o);
+ return dest?`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`:"";
+}
+function openOrderDirections(table,id){
+ const o=state.orders.find(x=>x._table===table&&clean(x.id)===clean(id));
+ if(!o)return;
+ const url=orderDirectionsUrl(o);
+ if(!url){toast("Customer address / location not available",true);return}
+ window.open(url,"_blank","noopener,noreferrer");
+}
+function itemImageForOrderItem(i){
+ const direct=clean(i.image1??i.image??i.product_image??i.image_url??i.img??i.thumbnail??"");
+ if(direct)return direct;
+
+ const table=itemTable(i);
+ const id=itemId(i);
+ const p=table&&id!==undefined&&id!==null?productLookup(table,id):null;
+ return p?productImage(p):"";
+}
+function orderItemUnitPrice(i){
+ const direct=Number(i.discount_price??i.price??i.unit_price??i.selling_price??i.product_price??i.final_price);
+ if(Number.isFinite(direct)&&direct>0)return direct;
+
+ const table=itemTable(i);
+ const id=itemId(i);
+ const live=table&&id!==null&&id!==undefined?productLookup(table,id):null;
+ const livePrice=Number(
+   live?.discount_price??
+   live?.selling_price??
+   live?.sale_price??
+   live?.price??
+   live?.product_price??
+   live?.final_price??
+   live?.original_price??
+   0
+ );
+ return Number.isFinite(livePrice)?livePrice:0;
+}
+function orderItemLineTotal(i){
+ const q=Number(i.quantity??i.qty??i.ordered_qty??1)||1;
+ const explicit=Number(i.total_price??i.item_total??i.line_total??0)||0;
+ return explicit>0?explicit:orderItemUnitPrice(i)*q;
+}
+
+function deliveryBoyInfoForOrder(o){
+ const directName=clean(o.delivery_boy_name??o.delivery_partner_name??"");
+ const directMobile=mobile(o.delivery_boy_mobile??o.delivery_partner_mobile??"");
+ if(directName||directMobile)return {name:directName||"Delivery Partner",mobile:directMobile};
+
+ const d=state.delivery.find(x=>orderId(x)===orderId(o)&&x._payment===o._payment);
+ if(!d)return null;
+
+ const name=clean(d.delivery_boy_name??d.delivery_partner_name??"");
+ const m=mobile(d.delivery_boy_mobile??d.delivery_partner_mobile??"");
+ return (name||m)?{name:name||"Delivery Partner",mobile:m}:null;
+}
+function deliveryBoyHtml(o){
+ const info=deliveryBoyInfoForOrder(o);
+ if(!info)return `<span class="muted">Not assigned</span>`;
+ return `<div class="name"><strong>${esc(info.name)}</strong><span>${info.mobile?`+91 ${esc(info.mobile)}`:"No mobile"}</span></div>`;
+}
+
+function parseItems(o){if(Array.isArray(o.items))return o.items;if(typeof o.items==="string")try{const x=JSON.parse(o.items);return Array.isArray(x)?x:[]}catch(e){};return []}
+function productName(p){return clean(p.product_name??p.name??p.item_name??p.cake_name??p.title??p.food_name??`Product #${p.id}`)}
+function productImage(p){return clean(p.image1??p.image??p.product_image??p.image_url??p.img??"")}
+function firstKey(o,keys){return keys.find(k=>Object.prototype.hasOwnProperty.call(o||{},k))||null}
+function priceKey(p){return firstKey(p,["price","selling_price","sale_price","discount_price","mrp","product_price"])}
+function qtyKey(p){return firstKey(p,["quantity","unit","weight","size","pack_size","volume","product_quantity","product_unit","quantity_unit","uom"])}
+function availabilityKey(p){return firstKey(p,["stock","in_stock","is_available","available","is_open"])}
+function isAvailable(p){const k=availabilityKey(p);if(!k)return true;const v=p[k];if(typeof v==="boolean")return v;if(typeof v==="number")return v!==0;return !["false","0","no","out","out_of_stock","closed","unavailable"].includes(clean(v).toLowerCase())}
+function availabilityDb(p,on){const k=availabilityKey(p);if(!k)return null;const old=p[k];if(typeof old==="boolean")return on;if(typeof old==="number")return on?1:0;const raw=clean(old).toLowerCase();if(k==="is_open"||["open","closed"].includes(raw))return on?"open":"closed";if(["yes","no"].includes(raw))return on?"yes":"no";if(["in_stock","out_of_stock"].includes(raw))return on?"in_stock":"out_of_stock";return on}
+function productPrice(p){const k=priceKey(p);const v=k?p[k]:0;if(typeof v==="number")return v;if(typeof v==="string"&&Number.isFinite(Number(v)))return Number(v);return 0}
+function productQty(p){const k=qtyKey(p);return k?clean(p[k]):"—"}
+function orderDate(o){return o.created_at??o.order_date??o.updated_at??null}
+function todayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+
+function activityIcon(type){const m={order:"fa-receipt",product:"fa-box",vendor:"fa-store",delivery:"fa-motorcycle",suggestion:"fa-lightbulb",issue:"fa-circle-exclamation",registration:"fa-utensils",error:"fa-triangle-exclamation",general:"fa-bell"};return m[type]||m.general}
+function activityHtml(item){return `<div class="activityItem"><div class="activityIcon"><i class="fa-solid ${activityIcon(item.type)}"></i></div><div class="activityText"><strong>${esc(item.title||"Notification")}</strong><p>${esc(item.message||"")}</p><time>${date(item.at)}</time></div></div>`}
+function renderNotifications(){const l=$("#notificationsList");if(l)l.innerHTML=state.notifications.length?state.notifications.map(activityHtml).join(""):`<div class="empty">No notifications yet</div>`;if($("#notifBadge"))$("#notifBadge").textContent=state.notifications.length||""}
+function normalizeErrorDetail(e){if(!e)return{message:"Unknown error",code:"",details:"",hint:""};if(typeof e==="string")return{message:e,code:"",details:"",hint:""};return{message:clean(e.message||e.error_description||e.msg||"Unknown error"),code:clean(e.code||e.status||""),details:clean(e.details||""),hint:clean(e.hint||"")}}
+function captureAdminError(source,error,kind="sql",context=""){const e=normalizeErrorDetail(error);const recent=state.errors.find(x=>x.source===source&&x.message===e.message&&Date.now()-new Date(x.at).getTime()<3000);if(recent)return;state.errors.unshift({id:Date.now()+Math.random(),source:clean(source)||"Unknown",kind,context:clean(context),message:e.message,code:e.code,details:e.details,hint:e.hint,at:new Date().toISOString()});state.errors=state.errors.slice(0,300);localStorage.setItem("cezoo_admin_errors",JSON.stringify(state.errors));renderErrors()}
+function renderErrors(){const r=state.errors||[],sql=r.filter(x=>x.kind==="sql").length,js=r.filter(x=>x.kind==="js").length;if($("#errorTotal"))$("#errorTotal").textContent=r.length;if($("#errorSql"))$("#errorSql").textContent=sql;if($("#errorJs"))$("#errorJs").textContent=js;if($("#errorLatest"))$("#errorLatest").textContent=r[0]?`${r[0].source}: ${r[0].message}`:"None";if($("#errorBadge"))$("#errorBadge").textContent=r.length||"";if($("#errorsList"))$("#errorsList").innerHTML=r.length?r.map(x=>`<div class="errorRow"><div class="errorSource">${esc(x.kind.toUpperCase())}<br>${esc(x.source)}</div><div class="errorMessage"><strong>${esc(x.message)}</strong>${x.code?`<p>Code: ${esc(x.code)}</p>`:""}${x.context?`<p>Context: ${esc(x.context)}</p>`:""}${x.details?`<p>Details: ${esc(x.details)}</p>`:""}${x.hint?`<p>Hint: ${esc(x.hint)}</p>`:""}</div><div class="errorTime">${date(x.at)}</div></div>`).join(""):`<div class="errorEmpty">No errors captured.</div>`}
+function renderInbox(){const cutoff=Date.now()-12*60*60*1000;state.reportedIssues=state.reportedIssues.filter(x=>{if(!x.created_at)return true;const t=new Date(x.created_at).getTime();return Number.isFinite(t)&&t>=cutoff});if($("#issuesSourceLabel"))$("#issuesSourceLabel").textContent=`Last 12 hours only${state.reportedIssuesTable?` · ${state.reportedIssuesTable}`:" · table not found"}`;
+if($("#foodSourceLabel"))$("#foodSourceLabel").textContent=`All records · no time limit${state.foodRegistrationsTable?` · ${state.foodRegistrationsTable}`:" · table not found"}`;
+if($("#suggestionsCount"))$("#suggestionsCount").textContent=state.productSuggestions.length;if($("#issuesCount"))$("#issuesCount").textContent=state.reportedIssues.length;if($("#registrationsCount"))$("#registrationsCount").textContent=state.foodRegistrations.length;if($("#inboxBadge"))$("#inboxBadge").textContent=(state.productSuggestions.length+state.reportedIssues.length+state.foodRegistrations.length)||"";
+if($("#suggestionsList"))$("#suggestionsList").innerHTML=state.productSuggestions.length?state.productSuggestions.map(x=>`<div class="feedItem"><strong>${esc(x.product_name||"Product suggestion")}</strong><div class="feedMeta">${x.brand_name?`<span class="feedChip">Brand: ${esc(x.brand_name)}</span>`:""}${x.user_name?`<span class="feedChip">${esc(x.user_name)}</span>`:""}${x.user_mobile?`<span class="feedChip">+91 ${esc(mobile(x.user_mobile))}</span>`:""}</div><time>${date(x.created_at)}</time></div>`).join(""):`<div class="empty">No product suggestions</div>`;
+if($("#issuesList"))$("#issuesList").innerHTML=state.reportedIssues.length?state.reportedIssues.map(x=>`<div class="feedItem"><strong>${esc(x.issue_type||"Reported issue")}</strong><p>${esc(x.message||"No message")}</p><div class="feedMeta">${x.order_id?`<span class="feedChip">Order #${esc(x.order_id)}</span>`:""}${x.user_name?`<span class="feedChip">${esc(x.user_name)}</span>`:""}${x.user_mobile?`<span class="feedChip">+91 ${esc(mobile(x.user_mobile))}</span>`:""}</div><time>${date(x.created_at)}</time></div>`).join(""):`<div class="empty">No reported issues in the last 12 hours</div>`;
+if($("#registrationsList"))$("#registrationsList").innerHTML=state.foodRegistrations.length?state.foodRegistrations.map(x=>`<div class="feedItem"><strong>${esc(x.brand_name||x.owner_name||"Food business")}</strong><p>${x.owner_name?`Owner: ${esc(x.owner_name)}`:""}${x.business_type?` · ${esc(x.business_type)}`:""}</p><div class="feedMeta">${x.mobile_number?`<span class="feedChip">+91 ${esc(mobile(x.mobile_number))}</span>`:""}</div><time>${date(x.created_at)}</time></div>`).join(""):`<div class="empty">No food business registrations found</div>`}
+window.addEventListener("error",e=>captureAdminError("JavaScript",e.error||e.message,"js",`${e.filename||""}:${e.lineno||""}`));
+window.addEventListener("unhandledrejection",e=>captureAdminError("Unhandled Promise",e.reason,"js","Promise rejection"));
+
+function pushNotification(title,message,type="general") {const item={id:Date.now()+Math.random(),title,message,type,at:new Date().toISOString()};state.notifications.unshift(item);state.notifications=state.notifications.slice(0,150);localStorage.setItem("cezoo_full_admin_notifications",JSON.stringify(state.notifications));renderNotifications();if(document.hidden&&"Notification" in window&&Notification.permission==="granted")try{new Notification(title,{body:message})}catch(e){}}
+function vendorById(id){
+ const direct=state.vendors.find(v=>clean(v.id)===clean(id));
+ if(direct)return direct;
+ const login=state.vendorLogins.find(x=>clean(x.id)===clean(id));
+ if(login){
+   const lm=mobile(login.mobile??login.phone);
+   const linked=state.vendors.find(v=>mobile(v.mobile??v.phone)===lm);
+   if(linked)return linked;
+ }
+ return null;
+}
+function loginByVendor(v){if(!v)return null;const m=mobile(v.mobile??v.phone);return state.vendorLogins.find(x=>mobile(x.mobile??x.phone)===m)||null}
+function vendorNameById(id){const v=vendorById(id);return v?clean(v.vendor_name??v.name??`Vendor ${id}`):(id?`Vendor ${id}`:"—")}
+function productLookup(table,id){
+ const t=clean(table).toLowerCase();
+ return state.products.find(p=>clean(p._table).toLowerCase()===t&&clean(p.id)===clean(id))||null;
+}
+function inferItemVendor(item){const direct=item.vendor_id??item.product_vendor_id;if(direct!==undefined&&direct!==null)return direct;const table=clean(item.product_table??item.source_table??item.table_name??item.table).toLowerCase();const id=item.product_id??item.productId;if(!table||id===undefined||id===null)return null;return productLookup(table,id)?.vendor_id??null}
+function orderVendorIds(o){const ids=new Set();if(o.vendor_id!==undefined&&o.vendor_id!==null&&clean(o.vendor_id))ids.add(clean(o.vendor_id));parseItems(o).forEach(i=>{const v=inferItemVendor(i);if(v!==null&&v!==undefined&&clean(v))ids.add(clean(v))});return [...ids]}
+function vendorDisplayForOrder(o){const ids=orderVendorIds(o);return ids.length?ids.map(vendorNameById).join(", "):clean(o.vendor_name)||"—"}
+async function safeSelect(table,opts={}){
+  const run=async(useOrder=true)=>{
+    let q=sb.from(table).select(opts.columns||"*");
+    if(opts.gte)q=q.gte(opts.gte.column,opts.gte.value);
+    if(useOrder&&opts.order)q=q.order(opts.order,{ascending:false});
+    if(opts.limit)q=q.limit(opts.limit);
+    return await q;
+  };
+  try{
+    let {data,error}=await run(true);
+    // Some CEZOO tables do not have created_at/id consistently.
+    // Retry the SAME real table without ORDER BY instead of showing fake/zero data.
+    if(error&&opts.order){
+      console.warn(`${table}: ordered select failed, retrying without order`,error.message);
+      const retry=await run(false);
+      data=retry.data;error=retry.error;
+    }
+    if(error){
+      console.warn(table,error.message);
+      captureAdminError(table,error,"sql",`SELECT ${opts.columns||"*"}${opts.gte?` · ${opts.gte.column} >= ${opts.gte.value}`:""}`);
+      return{data:[],error};
+    }
+    return{data:data||[],error:null};
+  }catch(error){
+    captureAdminError(table,error,"sql","SELECT request failed");
+    return{data:[],error};
+  }
+}
+
+async function safeCount(table){
+  try{
+    const {count,error}=await sb.from(table).select("*",{count:"exact",head:true});
+    if(!error&&Number.isFinite(Number(count)))return Number(count);
+    // Fallback to rows if exact count is unavailable under the current API/RLS setup.
+    const rows=await safeSelect(table,{columns:"*",limit:10000});
+    return rows.data.length;
+  }catch(e){
+    return 0;
+  }
+}
+
+async function tryFirstExistingTable(candidates,opts={}){
+ let lastError=null;
+ for(const table of candidates){
+   try{
+     let q=sb.from(table).select("*");
+     if(opts.order)q=q.order(opts.order,{ascending:false});
+     if(opts.limit)q=q.limit(opts.limit);
+     const {data,error}=await q;
+     if(!error){
+       return {table,data:data||[],error:null};
+     }
+     lastError=error;
+     const code=clean(error.code);
+     // Missing relation/table: quietly try the next candidate.
+     if(code==="PGRST205" || /could not find the table|relation .* does not exist/i.test(clean(error.message))){
+       continue;
+     }
+     // Any real permission/RLS/query error on an existing table should be visible.
+     captureAdminError(table,error,"sql","Auto-detect data source");
+     return {table,data:[],error};
+   }catch(error){
+     lastError=error;
+   }
+ }
+ const err=lastError||new Error("No matching table was found");
+ captureAdminError(candidates.join(" / "),err,"sql","No compatible table name found");
+ return {table:null,data:[],error:err};
+}
+function valueFrom(row,keys,fallback=""){
+ for(const k of keys){
+   if(row && row[k]!==undefined && row[k]!==null && clean(row[k])!=="")return row[k];
+ }
+ return fallback;
+}
+function rowCreatedAt(row){
+ return valueFrom(row,["created_at","createdAt","submitted_at","submittedAt","reported_at","registered_at","timestamp","date_time","datetime","date"],null);
+}
+function normalizeIssueRow(row){
+ return {
+   ...row,
+   issue_type:valueFrom(row,["issue_type","issue","type","category","problem_type","report_type"],"Reported issue"),
+   order_id:valueFrom(row,["order_id","orderId","order_number","order_no"],""),
+   message:valueFrom(row,["message","description","issue_message","problem","details","reason"],""),
+   user_name:valueFrom(row,["user_name","customer_name","name","full_name"],""),
+   user_mobile:valueFrom(row,["user_mobile","customer_mobile","mobile","mobile_number","phone"],""),
+   created_at:rowCreatedAt(row)
+ };
+}
+function normalizeFoodRegistrationRow(row){
+ return {
+   ...row,
+   owner_name:valueFrom(row,["owner_name","owner","name","full_name","contact_name"],""),
+   mobile_number:valueFrom(row,["mobile_number","mobile","phone","contact_number","user_mobile"],""),
+   business_type:valueFrom(row,["business_type","type","category","business_category"],""),
+   brand_name:valueFrom(row,["brand_name","business_name","store_name","restaurant_name","shop_name"],""),
+   created_at:rowCreatedAt(row)
+ };
+}
+
+async function fetchLiveKpiSource(){
+  // Read each real source independently. Primary customer-order tables are preferred.
+  // Delivery tables are used only when the corresponding customer-order table is not readable/empty.
+  const [cashPrimary,upiPrimary,cashDelivery,upiDelivery,usersRows]=await Promise.all([
+    safeSelect("cash_delivery_orders",{columns:"*",limit:10000}),
+    safeSelect("upi_orders",{columns:"*",limit:10000}),
+    safeSelect("delivery_cash_orders",{columns:"*",limit:10000}),
+    safeSelect("delivery_upi_orders",{columns:"*",limit:10000}),
+    safeSelect("device_users",{columns:"*",limit:10000})
+  ]);
+
+  const cashRows=(cashPrimary.data||[]).length ? cashPrimary.data : (cashDelivery.data||[]);
+  const upiRows=(upiPrimary.data||[]).length ? upiPrimary.data : (upiDelivery.data||[]);
+
+  return {
+    cashRows:cashRows.map(x=>({...x,_table:(cashPrimary.data||[]).length?"cash_delivery_orders":"delivery_cash_orders",_payment:"cash"})),
+    upiRows:upiRows.map(x=>({...x,_table:(upiPrimary.data||[]).length?"upi_orders":"delivery_upi_orders",_payment:"upi"})),
+    users:usersRows.data||[],
+    diagnostics:{
+      cashPrimaryError:cashPrimary.error?.message||"",
+      upiPrimaryError:upiPrimary.error?.message||"",
+      cashDeliveryError:cashDelivery.error?.message||"",
+      upiDeliveryError:upiDelivery.error?.message||"",
+      usersError:usersRows.error?.message||"",
+      cashSource:(cashPrimary.data||[]).length?"cash_delivery_orders":((cashDelivery.data||[]).length?"delivery_cash_orders":"none"),
+      upiSource:(upiPrimary.data||[]).length?"upi_orders":((upiDelivery.data||[]).length?"delivery_upi_orders":"none")
+    }
+  };
+}
+
+async function loadAll(show=false){setConn("","Syncing…");try{
+ const [liveKpi,dcash,dupi,vendors,logins,apps,status,suggestions,issues,registrations]=await Promise.all([
+ fetchLiveKpiSource(),
+ safeSelect("delivery_cash_orders",{order:"created_at",limit:5000}),safeSelect("delivery_upi_orders",{order:"created_at",limit:5000}),
+ safeSelect("vendors",{order:"id",limit:2000}),safeSelect("vendor_login",{order:"id",limit:2000}),
+ safeSelect("delivery_partner_applications",{order:"created_at",limit:2000}),safeSelect("cezoo_status_bar",{limit:10}),
+ safeSelect("product_suggestions",{columns:"*",order:"created_at",limit:2000}),
+ tryFirstExistingTable(["reported_issues","reported_issue","report_issues","issue_reports","user_reported_issues"],{order:"created_at",limit:5000}),
+ tryFirstExistingTable(["food_business_registrations","food_business_registration","food_business_requests","food_business_register","food_businesses"],{order:"created_at",limit:5000})
+ ]);
+
+ state.orders=[...liveKpi.cashRows,...liveKpi.upiRows].sort((a,b)=>new Date(orderDate(b)||0)-new Date(orderDate(a)||0));
+ state.delivery=[...dcash.data.map(x=>({...x,_table:"delivery_cash_orders",_payment:"cash"})),...dupi.data.map(x=>({...x,_table:"delivery_upi_orders",_payment:"upi"}))].sort((a,b)=>new Date(b.updated_at||b.created_at||0)-new Date(a.updated_at||a.created_at||0));
+ state.users=liveKpi.users;
+ state.userCount=state.users.length;
+ state.cashOrderCount=liveKpi.cashRows.length;
+ state.upiOrderCount=liveKpi.upiRows.length;
+ state.kpiDiagnostics=liveKpi.diagnostics;
+
+ state.vendors=vendors.data;state.vendorLogins=logins.data;state.applications=apps.data;state.statusBar=status.data.find(x=>String(x.id)==="1")||status.data[0]||null;
+ state.productSuggestions=suggestions.data;
+ state.reportedIssuesTable=issues.table||null;
+ state.foodRegistrationsTable=registrations.table||null;
+ state.reportedIssues=(issues.data||[]).map(normalizeIssueRow);
+ state.foodRegistrations=(registrations.data||[]).map(normalizeFoodRegistrationRow).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ const productResponses=await Promise.all(PRODUCT_TABLES.map(t=>safeSelect(t,{order:"id",limit:5000})));state.products=[];productResponses.forEach((r,i)=>r.data.forEach(p=>state.products.push({...p,_table:PRODUCT_TABLES[i]})));
+ state.loaded=true;renderAll();
+
+ const noStats=state.orders.length===0 && state.users.length===0;
+ const hasOtherDbData=state.vendors.length>0 || state.products.length>0;
+ if(noStats && hasOtherDbData){
+   setConn("error","Orders/users blocked or empty");
+   captureAdminError("KPI DATA",{message:"No readable rows from cash_delivery_orders / upi_orders / delivery order fallbacks / device_users. If these tables contain rows in Supabase, enable SELECT policy for the publishable/anon role."},"sql","Overview KPI read");
+ }else{
+   setConn("online",`Live · ${liveKpi.diagnostics.cashSource} + ${liveKpi.diagnostics.upiSource}`);
+ }
+ if(show)toast("Dashboard synced");
+ }catch(e){console.error(e);setConn("error","Supabase error");toast(e.message||"Could not load dashboard",true)}}
+function renderAll(){renderOverview();renderOrders();renderStores();renderVendors();renderProducts();renderDelivery();renderReports();renderInbox();renderNotifications();renderErrors();updateBadges()}
+function updateBadges(){const active=state.orders.filter(o=>!["delivered","cancelled","canceled"].includes(rowStatus(o))).length;$("#ordersBadge").textContent=active||"";const oos=state.products.filter(p=>!isAvailable(p)).length;$("#oosBadge").textContent=oos||"";$("#notifBadge").textContent=state.notifications.length||""}
+function renderOverview(){
+ const recent=[...state.orders]
+   .sort((a,b)=>new Date(orderDate(b)||0)-new Date(orderDate(a)||0))
+   .slice(0,8);
+const oos=state.products.filter(p=>!isAvailable(p)).length;
+// Live overview values from Supabase only — no hardcoded/fake KPI data.
+const totalOrders=state.orders.length;
+const totalRevenue=state.orders.reduce((sum,o)=>sum+orderTotal(o),0);
+const totalUsers=(state.users||[]).length;
+$("#stOrders").dataset.raw=String(totalOrders);
+$("#stRevenue").dataset.raw=money(totalRevenue);
+$("#stUsers").textContent=totalUsers.toLocaleString("en-IN");
+$("#stVendors").textContent=state.vendors.length;
+$("#stProducts").textContent=state.products.length;
+$("#stOos").textContent=oos;
+ const rows=state.orders.slice(0,6);$("#recentOrders").innerHTML=recent.length?recent.map(o=>{
+ const db=deliveryBoyInfoForOrder(o);
+ return `<div class="activityItem">
+   <div class="activityIcon"><i class="fa-solid fa-receipt"></i></div>
+   <div class="activityText">
+     <strong>#${esc(orderId(o))} · ${esc(customerName(o))}</strong>
+     <p>${esc(o._payment.toUpperCase())} · ${money(orderTotal(o))} · ${esc(rowStatus(o))}</p>
+     <p><i class="fa-solid fa-motorcycle"></i> ${db?`${esc(db.name)}${db.mobile?` · +91 ${esc(db.mobile)}`:""}`:"Delivery boy not assigned"}</p>
+     <time>${date(orderDate(o))}</time>
+   </div>
+ </div>`;
+}).join(""):`<div class="empty">No orders yet</div>`;
+ renderOverviewTopDemand();
+ renderCharts()}
+function renderCharts(){if(typeof Chart==="undefined")return;const labels=[],vals=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);labels.push(d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"}));const k=todayKey(d);vals.push(state.orders.filter(o=>{const od=new Date(orderDate(o)||0);return !Number.isNaN(od)&&todayKey(od)===k}).reduce((s,o)=>s+orderTotal(o),0))}if(salesChart)salesChart.destroy();salesChart=new Chart($("#salesChart"),{type:"line",data:{labels,datasets:[{label:"Revenue",data:vals,tension:.35,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true}}}});const counts={};state.orders.forEach(o=>{const s=rowStatus(o);counts[s]=(counts[s]||0)+1});if(statusChart)statusChart.destroy();statusChart=new Chart($("#statusChart"),{type:"doughnut",data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}}}})}
+
+function deliveryTableForOrder(order){
+ return order._payment==="upi"?"delivery_upi_orders":"delivery_cash_orders";
+}
+function deliveryRowForOrder(order){
+ return state.delivery.find(d=>orderId(d)===orderId(order)&&d._payment===order._payment)||null;
+}
+function unsupportedColumnFromError(error){
+ const msg=clean(error?.message);
+ const patterns=[
+   /Could not find the ['"]([^'"]+)['"] column/i,
+   /column ['"]?([^'".\s]+)['"]? .* does not exist/i,
+   /column .*?\.([^.\s]+) does not exist/i
+ ];
+ for(const p of patterns){const m=msg.match(p);if(m&&m[1])return m[1]}
+ return "";
+}
+async function prepareDeliveryFromCustomerOrder(order){
+ const existing=deliveryRowForOrder(order);
+ if(existing)return existing;
+
+ const table=deliveryTableForOrder(order);
+ const payload={...order};
+ delete payload._table;delete payload._payment;
+
+ payload.order_id=String(orderId(order));
+ payload.source_order_id=String(orderId(order));
+ payload.source_order_type=order._payment;
+ payload.sent_to_delivery_at=new Date().toISOString();
+ payload.delivery_status="assigned";
+ payload.delivery_boy_accepted=false;
+
+ const ids=orderVendorIds(order);
+ const vendor=ids.length?vendorById(ids[0]):null;
+ const login=vendor?loginByVendor(vendor):null;
+ if(login){
+   payload.vendor_id=login.id;
+   payload.vendor_name=clean(login.vendor_name??vendor?.vendor_name??vendor?.name);
+   payload.vendor_mobile=mobile(login.mobile??vendor?.mobile);
+ }
+ payload.vendor_packed_at=payload.vendor_packed_at||new Date().toISOString();
+
+ const safe={...payload};
+ const removed=[];
+ for(let attempt=0;attempt<45;attempt++){
+   const {data,error}=await sb.from(table).insert(safe).select("*").maybeSingle();
+   if(!error){
+     const row={...(data||safe),_table:table,_payment:order._payment};
+     state.delivery.unshift(row);
+     if(removed.length)console.info("Admin delivery row removed unsupported columns:",removed);
+     return row;
+   }
+   const col=unsupportedColumnFromError(error);
+   if(col&&Object.prototype.hasOwnProperty.call(safe,col)){
+     delete safe[col];removed.push(col);continue;
+   }
+   captureAdminError(table,error,"sql","Prepare delivery row from customer order");
+   throw error;
+ }
+ throw new Error("Could not prepare delivery row because too many unsupported columns were found");
+}
+async function sendOrderFromOrdersPage(table,id,button){
+ const order=state.orders.find(o=>o._table===table&&String(o.id)===String(id));
+ if(!order)return;
+ const old=button?.innerHTML||"";
+ if(button){button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Preparing'}
+ try{
+   const delivery=await prepareDeliveryFromCustomerOrder(order);
+   renderOrders();renderDelivery();
+   openDelivery(delivery._table,delivery.id,true);
+ }catch(error){
+   toast(error.message||"Could not prepare delivery",true);
+ }finally{
+   if(button){button.disabled=false;button.innerHTML=old}
+ }
+ renderKpiPrivacy();
+}
+function renderOrders(){
+ const q=clean($("#orderSearch")?.value).toLowerCase(),pay=$("#orderPayment")?.value||"all",st=$("#orderStatus")?.value||"all";
+ let rows=state.orders.filter(o=>(pay==="all"||o._payment===pay)&&(st==="all"||rowStatus(o)===st));
+ if(q)rows=rows.filter(o=>[orderId(o),customerName(o),customerMobile(o),customerAddress(o),vendorDisplayForOrder(o)].join(" ").toLowerCase().includes(q));
+ $("#ordersBody").innerHTML=rows.length?rows.map(o=>{
+   const delivery=deliveryRowForOrder(o);
+   const deliveryStatus=clean(delivery?.delivery_status).toLowerCase();
+   const completed=["delivered","cancelled","canceled"].includes(rowStatus(o))||["delivered","cancelled","canceled"].includes(deliveryStatus);
+   const assigned=delivery&&(delivery.delivery_boy_accepted===true||!!clean(delivery.delivery_boy_mobile));
+   return `<tr>
+     <td class="name"><strong>#${esc(orderId(o))}</strong><span>${esc(o._table)}</span></td>
+     <td class="name"><strong>${esc(customerName(o))}</strong><span>${esc(customerMobile(o))}</span></td>
+     <td class="orderAddressCell"><div class="orderAddressText">${esc(customerAddress(o)||"Address not available")}</div>${orderDirectionsUrl(o)?`<button class="mapArrowBtn" title="Directions" onclick="openOrderDirections('${esc(o._table)}','${esc(o.id)}')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>`:""}</td>
+     <td>${esc(o._payment.toUpperCase())}</td>
+     <td class="money">${money(orderTotal(o))}</td>
+     <td><span class="status ${statusClass(rowStatus(o))}">${esc(rowStatus(o))}</span></td>
+     <td>${esc(vendorDisplayForOrder(o))}</td>
+     <td>${deliveryBoyHtml(o)}</td>
+     <td>${delivery?`<span class="status ${statusClass(delivery.delivery_status)}">${esc(delivery.delivery_status||"sent")}</span>`:"<span class='muted'>Not sent</span>"}</td>
+     <td>${date(orderDate(o))}</td>
+     <td><div class="orderActionStack">
+       ${!completed?`<button class="orderSendBtn" onclick="sendOrderFromOrdersPage('${esc(o._table)}','${esc(o.id)}',this)"><i class="fa-solid fa-paper-plane"></i>${assigned?"Reassign":"Send"}</button>`:""}
+       <button class="miniBtn black" onclick="openOrder('${esc(o._table)}','${esc(o.id)}')">Manage</button>
+     </div></td>
+   </tr>`;
+ }).join(""):`<tr><td colspan="11"><div class="empty">No matching orders</div></td></tr>`;
+}
+function renderStores(){const s=state.statusBar||{};const visible=s.is_visible===true||String(s.is_visible).toLowerCase()==="true";$("#appOpenSwitch").classList.toggle("on",visible);$("#appStateText").textContent=visible?"Status bar active":"Status bar hidden";$("#appStateMessage").textContent=clean(s.message)||`Current type: ${clean(s.status_type)||"note"}`;$("#appStatusType").value=clean(s.status_type)||"note";$("#appStatusMessage").value=clean(s.message)||"";$("#storeCards").innerHTML=state.vendors.length?state.vendors.map(v=>{const open=vendorOpen(v);return `<div class="card"><div class="cardTop"><div class="avatar"><i class="fa-solid fa-store"></i></div><div class="cardInfo"><strong>${esc(v.vendor_name??v.name??`Vendor ${v.id}`)}</strong><span>${esc(v.mobile??v.phone??"")} · ID ${esc(v.id)}</span></div><button class="switch ${open?"on":""}" onclick="toggleVendor('${esc(v.id)}',${!open})"></button></div><div class="metaGrid"><div class="meta"><span>Status</span><strong>${esc(v.status??(open?"open":"closed"))}</strong></div><div class="meta"><span>Products</span><strong>${state.products.filter(p=>clean(vendorById(p.vendor_id)?.id)===clean(v.id)).length}</strong></div><div class="meta"><span>Login</span><strong>${loginByVendor(v)?"Linked":"Not linked"}</strong></div></div></div>`}).join(""):`<div class="empty">No vendors found</div>`}
+function vendorOpen(v){const k=firstKey(v,["is_open","is_available","active","status"]);if(!k)return clean(v.status).toLowerCase()!=="closed";const x=v[k];if(typeof x==="boolean")return x;if(typeof x==="number")return x!==0;return !["closed","inactive","false","0","no","rejected","disabled"].includes(clean(x).toLowerCase())}
+function vendorDb(v,on){const k=firstKey(v,["is_open","is_available","active","status"])||"status",old=v[k];if(typeof old==="boolean")return[k,on];if(typeof old==="number")return[k,on?1:0];if(k==="status")return[k,on?"active":"closed"];return[k,on?"open":"closed"]}
+function renderVendors(){
+ const q=clean($("#vendorSearch")?.value).toLowerCase();
+ let rows=state.vendors;
+ if(q)rows=rows.filter(v=>[v.vendor_name,v.name,v.mobile,v.phone,v.id].join(" ").toLowerCase().includes(q));
+ $("#vendorCards").innerHTML=rows.length?rows.map(v=>{
+   const login=loginByVendor(v),
+         prods=state.products.filter(p=>clean(vendorById(p.vendor_id)?.id)===clean(v.id)),
+         orders=state.orders.filter(o=>orderVendorIds(o).some(id=>clean(vendorById(id)?.id)===clean(v.id))),
+         name=clean(v.vendor_name??v.name??`Vendor ${v.id}`),
+         vm=mobile(v.mobile??v.phone),
+         open=vendorOpen(v);
+   return `<div class="card">
+     <div class="cardTop">
+       <div class="avatar">${esc((name||"V").charAt(0).toUpperCase())}</div>
+       <div class="cardInfo"><strong>${esc(name)}</strong><span>${vm?`+91 ${esc(vm)}`:"No mobile"} · Vendor ID ${esc(v.id)}</span></div>
+       <span class="status ${open?"good":"bad"}">${open?"Open":"Closed"}</span>
+     </div>
+     <div class="metaGrid">
+       <div class="meta"><span>Products</span><strong>${prods.length}</strong></div>
+       <div class="meta"><span>Orders</span><strong>${orders.length}</strong></div>
+       <div class="meta"><span>Login ID</span><strong>${login?esc(login.id):"Not linked"}</strong></div>
+     </div>
+     <div class="cardActions">
+       <button class="miniBtn" onclick="goVendorProducts('${esc(v.id)}')">Products</button>
+       <button class="vendorEditBtn" onclick="openVendorManager('${esc(v.id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
+       <button class="miniBtn ${open?"red":"black"}" onclick="toggleVendor('${esc(v.id)}',${!open})">${open?"Close":"Open"}</button>
+     </div>
+   </div>`;
+ }).join(""):`<div class="empty">No matching vendors</div>`;
+}
+function renderProducts(){const q=clean($("#productSearch")?.value).toLowerCase(),tf=$("#productTableFilter")?.value||"all",sf=$("#productStockFilter")?.value||"all";let rows=state.products.filter(p=>(tf==="all"||p._table===tf)&&(sf==="all"||(sf==="in"?isAvailable(p):!isAvailable(p))));if(q)rows=rows.filter(p=>[productName(p),p.id,p._table,vendorNameById(p.vendor_id)].join(" ").toLowerCase().includes(q));$("#productsBody").innerHTML=rows.length?rows.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:9px"><img class="productImg" src="${esc(productImage(p))}" onerror="this.style.visibility='hidden'"><div class="name"><strong>${esc(productName(p))}</strong><span>ID ${esc(p.id)}</span></div></div></td><td>${esc(p._table)}</td><td>${esc(vendorNameById(p.vendor_id))}</td><td class="money">${priceKey(p)?money(productPrice(p)):"—"}</td><td>${esc(productQty(p))}</td><td><button class="stockToggle ${isAvailable(p)?"on":""}" onclick="toggleProductStock('${esc(p._table)}','${esc(p.id)}')"></button></td><td><button class="miniBtn black" onclick="openProduct('${esc(p._table)}','${esc(p.id)}')">Edit</button></td></tr>`).join(""):`<tr><td colspan="7"><div class="empty">No matching products</div></td></tr>`;updateBadges()}
+function reportPeriodValue(){return document.querySelector(".reportPeriod")?.value||"30"}
+function filterOrdersByPeriod(rows=state.orders){const v=reportPeriodValue();if(v==="all")return [...rows];const now=new Date(),start=new Date(now);if(v==="today")start.setHours(0,0,0,0);else{start.setDate(start.getDate()-(Number(v)-1));start.setHours(0,0,0,0)}return rows.filter(o=>{const d=new Date(orderDate(o)||0);return !Number.isNaN(d.getTime())&&d>=start})}
+function itemQty(i){const n=Number(i.qty??i.quantity??i.count??1);return Number.isFinite(n)&&n>0?n:1}
+function itemPrice(i){
+ const direct=Number(i.discount_price??i.price??i.unit_price??i.selling_price??i.final_price);
+ if(Number.isFinite(direct)&&direct>0)return direct;
+ const table=itemTable(i),id=itemId(i);
+ const live=state.products.find(p=>p._table===table&&String(p.id)===String(id));
+ const livePrice=Number(live?.discount_price??live?.price??live?.selling_price??live?.final_price??live?.original_price??0);
+ return Number.isFinite(livePrice)?livePrice:0;
+}
+function itemTable(i){return clean(i.product_table??i.source_table??i.table_name??i.table??"").toLowerCase()}
+function itemId(i){return i.product_id??i.productId??null}
+function itemName(i){const table=itemTable(i),id=itemId(i),p=table&&id!==null?productLookup(table,id):null;return clean(i.product_name??i.name??i.item_name??i.food_name??i.cake_name??i.title??p?.product_name??p?.name??(id!==null?`Product ${id}`:"Product"))}
+function demandData(){const orders=filterOrdersByPeriod();const map=new Map();orders.forEach(o=>parseItems(o).forEach(i=>{const table=itemTable(i)||"unknown",id=itemId(i),name=itemName(i),key=`${table}::${id??name.toLowerCase()}`;const qty=itemQty(i),value=qty*itemPrice(i),vendorId=inferItemVendor(i);const row=map.get(key)||{key,table,id,name,vendorId,units:0,orders:new Set(),value:0};row.units+=qty;row.value+=value;row.orders.add(`${o._table}:${o.id}`);if(!row.vendorId&&vendorId)row.vendorId=vendorId;map.set(key,row)}));return [...map.values()].map(x=>({...x,orderCount:x.orders.size})).sort((a,b)=>b.units-a.units||b.value-a.value)}
+function demandProductRow(d){return d.table!=="unknown"&&d.id!==null?productLookup(d.table,d.id):null}
+function renderOverviewTopDemand(){
+ const el=$("#overviewTopDemand");
+ if(!el)return;
+ const rows=demandData().slice(0,10), max=rows[0]?.units||1;
+ el.innerHTML=rows.length?rows.map((d,index)=>{
+   const p=demandProductRow(d), img=p?productImage(p):"";
+   return `<div class="overviewDemandItem">
+     <span class="overviewDemandRank ${index===0?"top":""}">${index+1}</span>
+     ${img?`<img class="overviewDemandImg" src="${esc(img)}" alt="${esc(d.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="overviewDemandNoImg" style="display:none"><i class="fa-solid fa-box"></i></div>`:`<div class="overviewDemandNoImg"><i class="fa-solid fa-box"></i></div>`}
+     <div class="overviewDemandInfo"><strong>${esc(d.name)}</strong><span>${esc(d.table)} · ${d.orderCount} orders</span></div>
+     <div class="overviewDemandMetric"><strong>${d.units} units</strong><span>${money(d.value)}</span></div>
+     <div class="overviewDemandBar"><i style="width:${Math.max(3,d.units/max*100)}%"></i></div>
+   </div>`;
+ }).join(""):`<div class="empty">No product demand data yet</div>`;
+}
+function renderDemand(){const rows=demandData(),totalUnits=rows.reduce((s,x)=>s+x.units,0),top=rows[0],vendorUnits={};rows.forEach(x=>{const k=clean(x.vendorId)||"unknown";vendorUnits[k]=(vendorUnits[k]||0)+x.units});const topVendorEntry=Object.entries(vendorUnits).sort((a,b)=>b[1]-a[1])[0];const topVendor=topVendorEntry?(topVendorEntry[0]==="unknown"?"Unassigned":vendorNameById(topVendorEntry[0])):"—";const oosRows=rows.filter(x=>{const p=demandProductRow(x);return p&&!isAvailable(p)});if($("#dmTopProduct")){ $("#dmTopProduct").textContent=top?.name||"—";$("#dmTopProductSub").textContent=`${top?.units||0} units · ${top?.orderCount||0} orders`;$("#dmUnits").textContent=totalUnits;$("#dmUnique").textContent=rows.length;$("#dmTopVendor").textContent=topVendor;$("#dmTopVendorSub").textContent=`${topVendorEntry?.[1]||0} units`;$("#dmOosDemand").textContent=oosRows.length;const max=top?.units||1;$("#demandBody").innerHTML=rows.length?rows.slice(0,200).map((d,index)=>{const p=demandProductRow(d),rank=index+1,cl=rank===1?"hot":rank<=3?"warm":"";return `<tr><td><span class="demandRank ${cl}">${rank}</span></td><td><div class="demandProductCell">${p&&productImage(p)?`<img class="demandProductImg" src="${esc(productImage(p))}" alt="${esc(d.name)}" onerror="this.style.visibility='hidden'">`:`<div class="demandProductImg" style="display:flex;align-items:center;justify-content:center;color:#aaa"><i class="fa-solid fa-box"></i></div>`}<div class="name"><strong>${esc(d.name)}</strong><span>${d.id!==null?`ID ${esc(d.id)}`:"Order item"}</span></div></div></td><td>${esc(d.table)}</td><td>${esc(d.vendorId?vendorNameById(d.vendorId):"—")}</td><td><strong>${d.units}</strong></td><td>${d.orderCount}</td><td>${money(d.value)}</td><td><div class="progressTrack"><div class="progressFill" style="width:${Math.max(2,d.units/max*100)}%"></div></div><span class="muted">${totalUnits?((d.units/totalUnits)*100).toFixed(1):0}%</span></td><td>${p?`<span class="status ${isAvailable(p)?"good":"bad"}">${isAvailable(p)?"In stock":"Out of stock"}</span>`:`<span class="muted">Unknown</span>`}</td></tr>`}).join(""):`<tr><td colspan="9"><div class="empty">No order-item demand data for this period</div></td></tr>`;const byTable={};rows.forEach(x=>byTable[x.table]=(byTable[x.table]||0)+x.units);const tb=Object.entries(byTable).sort((a,b)=>b[1]-a[1]);const tm=tb[0]?.[1]||1;$("#demandTableBars").innerHTML=tb.length?tb.map(([name,val])=>`<div class="barRow"><div class="barLabel">${esc(name)}</div><div class="progressTrack"><div class="progressFill" style="width:${val/tm*100}%"></div></div><div class="barValue">${val}</div></div>`).join(""):`<div class="empty">No demand data</div>`;$("#demandAttention").innerHTML=oosRows.length?oosRows.slice(0,12).map(x=>`<div class="activityItem"><div class="activityIcon"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="activityText"><strong>${esc(x.name)}</strong><p>${x.units} units ordered · ${x.orderCount} orders · ${esc(x.table)}</p></div><button class="miniBtn black" onclick="showPage('products');document.getElementById('productSearch').value='${esc(String(x.id??x.name))}';renderProducts()">Manage</button></div>`).join(""):`<div class="empty">No high-demand out-of-stock items in this period</div>`}}
+function deliveryStatsObject(row){const x=row?.delivery_boy_stats; if(x&&typeof x==="object")return x;if(typeof x==="string")try{const j=JSON.parse(x);return j&&typeof j==="object"?j:{}}catch(e){}return {}}
+function formatSeconds(sec){sec=Math.max(0,Math.floor(Number(sec)||0));const h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor((sec%3600)/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return `${h}:${m}:${s}`}
+function dutySecondsForRow(row){const st=deliveryStatsObject(row),running=clean(st.duty_status).toLowerCase()==="running",start=st.duty_started_at?new Date(st.duty_started_at).getTime():NaN;if(running&&Number.isFinite(start))return Math.max(Number(st.duty_seconds)||0,Math.floor((Date.now()-start)/1000));return Number(st.duty_seconds)||0}
+function partnerRoster(){const map=new Map();state.applications.forEach(a=>{const mob=mobile(a.mobile);if(!mob)return;map.set(mob,{mobile:mob,name:clean(a.full_name??a.name??"Delivery Partner"),approval:clean(a.status)||"pending",application:a,rows:[]})});state.delivery.forEach(d=>{const mob=mobile(d.delivery_boy_mobile??d.delivery_partner_mobile);if(!mob)return;if(!map.has(mob))map.set(mob,{mobile:mob,name:clean(d.delivery_boy_name??d.delivery_partner_name??"Delivery Partner"),approval:"approved",application:null,rows:[]});const p=map.get(mob);p.rows.push(d);if((!p.name||p.name==="Delivery Partner")&&d.delivery_boy_name)p.name=d.delivery_boy_name});return [...map.values()].map(p=>{p.rows.sort((a,b)=>new Date(b.updated_at??b.created_at??0)-new Date(a.updated_at??a.created_at??0));p.latest=p.rows[0]||null;p.active=p.rows.filter(r=>r.delivery_boy_accepted===true&&!['delivered','cancelled','canceled'].includes(clean(r.delivery_status).toLowerCase()));p.delivered=p.rows.filter(r=>clean(r.delivery_status).toLowerCase()==='delivered');p.earnings=p.rows.reduce((s,r)=>s+(Number(r.delivery_boy_earnings)||0),0);const stats=deliveryStatsObject(p.latest);p.dutyStatus=p.active.length?"on delivery":(clean(stats.duty_status).toLowerCase()==="running"?"on duty":(clean(stats.duty_status)||"offline"));p.dutySeconds=p.latest?dutySecondsForRow(p.latest):0;return p}).sort((a,b)=>b.active.length-a.active.length||b.delivered.length-a.delivered.length)}
+function approvedDispatchRoster(){
+ const roster=partnerRoster();
+ const byMobile=new Map(roster.map(p=>[mobile(p.mobile),p]));
+ return state.applications
+   .filter(a=>clean(a.status).toLowerCase()==="approved" && mobile(a.mobile))
+   .map(a=>{
+      const m=mobile(a.mobile), live=byMobile.get(m)||null;
+      const name=clean(a.full_name??a.name??a.delivery_boy_name??"Delivery Partner");
+      const partnerId=a.delivery_boy_uuid??a.delivery_boy_id??a.id??m;
+      const active=live?.active?.length||0;
+      const duty=clean(live?.dutyStatus??"unknown").toLowerCase();
+      const onDuty=active>0 || duty==="running" || duty.includes("on duty") || duty.includes("delivery");
+      return {application:a,mobile:m,name,partnerId,active,onDuty,dutyStatus:live?.dutyStatus||"availability unknown",delivered:live?.delivered?.length||0,earnings:live?.earnings||0};
+   })
+   .sort((a,b)=>(Number(b.onDuty)-Number(a.onDuty)) || (a.active-b.active) || (b.delivered-a.delivered) || a.name.localeCompare(b.name));
+}
+function dispatchOptionLabel(p){
+ const stateText=p.onDuty?(p.active?`On duty · ${p.active} active`:"On duty · available"):(p.active?`${p.active} active`:"Approved · duty unknown/offline");
+ return `${p.name} · +91 ${p.mobile} · ${stateText}`;
+}
+function fillDispatchPartnerSelect(delivery){
+ const select=$("#dispatchPartnerSelect");
+ if(!select)return;
+ const riders=approvedDispatchRoster();
+ const currentMobile=mobile(delivery?.delivery_boy_mobile??"");
+ if(!riders.length){
+   select.innerHTML=`<option value="">No approved delivery partners</option>`;
+   select.disabled=true;
+   $("#dispatchDeliveryBtn").disabled=true;
+   return;
+ }
+ select.disabled=false;
+ $("#dispatchDeliveryBtn").disabled=false;
+ select.innerHTML=`<option value="">Choose a delivery partner</option>`+riders.map(p=>`<option value="${esc(p.mobile)}">${esc(dispatchOptionLabel(p))}</option>`).join("");
+ if(currentMobile && riders.some(p=>p.mobile===currentMobile)) select.value=currentMobile;
+}
+function renderDelivery(){
+ const roster=partnerRoster(),
+       approved=state.applications.filter(a=>clean(a.status).toLowerCase()==="approved"),
+       active=state.delivery.filter(d=>d.delivery_boy_accepted===true&&!['delivered','cancelled','canceled'].includes(clean(d.delivery_status).toLowerCase())),
+       delivered=state.delivery.filter(d=>clean(d.delivery_status).toLowerCase()==="delivered"),
+       earn=state.delivery.reduce((s,d)=>s+(Number(d.delivery_boy_earnings)||0),0),
+       onDuty=roster.filter(p=>p.active.length||['running','on duty','on delivery'].includes(clean(p.dutyStatus).toLowerCase())).length;
+ $("#dvApps").textContent=state.applications.length;
+ $("#dvApproved").textContent=approved.length;
+ $("#dvOnDuty").textContent=onDuty;
+ $("#dvActive").textContent=active.length;
+ $("#dvDelivered").textContent=delivered.length;
+ $("#dvEarnings").textContent=money(earn);
+
+ const q=clean($("#riderSearch")?.value).toLowerCase();
+ let rr=q?roster.filter(p=>`${p.name} ${p.mobile}`.toLowerCase().includes(q)):roster;
+ $("#deliveryRoster").innerHTML=rr.length?rr.map(p=>{
+   const latest=p.latest,activeOrder=p.active[0],ds=clean(p.dutyStatus).toLowerCase(),
+         cls=ds.includes("delivery")||ds.includes("duty")?"good":p.approval==="approved"?"info":"warn";
+   return `<div class="riderCard">
+     <div class="riderHead">
+       <div class="avatar"><i class="fa-solid fa-motorcycle"></i></div>
+       <div class="cardInfo"><strong>${esc(p.name||"Delivery Partner")}</strong><span>+91 ${esc(p.mobile)}</span></div>
+       <span class="status ${cls} riderState">${esc(p.dutyStatus)}</span>
+     </div>
+     <div class="riderStats">
+       <div class="riderStat"><span>Duty time</span><strong class="dutyClock">${p.dutySeconds?formatSeconds(p.dutySeconds):"—"}</strong></div>
+       <div class="riderStat"><span>Active orders</span><strong>${p.active.length}</strong></div>
+       <div class="riderStat"><span>Delivered</span><strong>${p.delivered.length}</strong></div>
+       <div class="riderStat"><span>Earnings</span><strong>${money(p.earnings)}</strong></div>
+     </div>
+     <div class="metaGrid" style="margin-top:10px">
+       <div class="meta"><span>Approval</span><strong>${esc(p.approval)}</strong></div>
+       <div class="meta"><span>Current order</span><strong>${activeOrder?`#${esc(orderId(activeOrder))}`:"—"}</strong></div>
+       <div class="meta"><span>Last activity</span><strong>${latest?date(latest.updated_at||latest.created_at):"—"}</strong></div>
+     </div>
+   </div>`;
+ }).join(""):`<div class="empty">No delivery partners found</div>`;
+
+ const sf=$("#deliveryStatusFilter")?.value||"all";
+ let dr=state.delivery.filter(d=>sf==="all"||clean(d.delivery_status).toLowerCase()===sf);
+ $("#deliveryBody").innerHTML=dr.length?dr.map(d=>{
+   const st=clean(d.delivery_status||"assigned").toLowerCase(),
+         accepted=d.delivery_boy_accepted===true || !!clean(d.delivery_boy_mobile),
+         finalState=['delivered','cancelled','canceled'].includes(st),
+         partner=clean(d.delivery_boy_name??d.delivery_partner_name),
+         partnerMobile=mobile(d.delivery_boy_mobile??d.delivery_partner_mobile),
+         duty=dutySecondsForRow(d),
+         actionLabel=accepted?"Reassign":"Send";
+   return `<tr>
+     <td class="name"><strong>#${esc(orderId(d))}</strong><span>${esc(d._table)}</span></td>
+     <td class="name"><strong>${esc(partner||"Waiting for rider")}</strong><span>${partnerMobile?`+91 ${esc(partnerMobile)}`:"Not assigned"}</span></td>
+     <td>${esc(d._payment.toUpperCase())}</td>
+     <td><span class="status ${statusClass(st)}">${esc(st)}</span></td>
+     <td>${duty?formatSeconds(duty):"—"}</td>
+     <td class="money">${money(d.delivery_boy_earnings??0)}</td>
+     <td>${date(d.updated_at||d.created_at)}</td>
+     <td><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+       ${!finalState?`<button class="sendMiniBtn ${accepted?"reassign":""}" onclick="openDelivery('${esc(d._table)}','${esc(d.id)}',true)"><i class="fa-solid fa-paper-plane"></i> ${actionLabel}</button>`:""}
+       <button class="miniBtn black" onclick="openDelivery('${esc(d._table)}','${esc(d.id)}')">Manage</button>
+     </div></td>
+   </tr>`;
+ }).join(""):`<tr><td colspan="8"><div class="empty">No delivery orders</div></td></tr>`;
+
+ $("#applicationCards").innerHTML=state.applications.length?state.applications.map(a=>{
+   const s=clean(a.status||"pending").toLowerCase(),m=mobile(a.mobile);
+   return `<div class="card"><div class="cardTop"><div class="avatar"><i class="fa-solid fa-user"></i></div><div class="cardInfo"><strong>${esc(a.full_name??a.name??"Applicant")}</strong><span>+91 ${esc(m)} · ${esc(a.city??a.location??"")}</span></div><span class="status ${statusClass(s)}">${esc(s)}</span></div><div class="cardActions">${s!=="approved"?`<button class="approveBtn" onclick="updateApplication('${esc(a.id)}','approved')">Approve</button>`:""}${s!=="rejected"?`<button class="rejectBtn" onclick="updateApplication('${esc(a.id)}','rejected')">Reject</button>`:""}</div></div>`;
+ }).join(""):`<div class="empty">No delivery applications</div>`;
+}
+function renderReports(){renderDemand();const orders=filterOrdersByPeriod(),delivered=orders.filter(o=>rowStatus(o)==="delivered"),cancelled=orders.filter(o=>["cancelled","canceled"].includes(rowStatus(o))),cash=orders.filter(o=>o._payment==="cash").reduce((s,o)=>s+orderTotal(o),0),upi=orders.filter(o=>o._payment==="upi").reduce((s,o)=>s+orderTotal(o),0),rev=cash+upi,aov=orders.length?rev/orders.length:0,items=orders.reduce((s,o)=>s+parseItems(o).reduce((q,i)=>q+itemQty(i),0),0);const orderKeys=new Set(orders.map(o=>`${o._payment}:${orderId(o)}`));const deliveryRows=state.delivery.filter(d=>orderKeys.has(`${d._payment}:${orderId(d)}`));const earn=deliveryRows.reduce((s,d)=>s+(Number(d.delivery_boy_earnings)||0),0);$("#rpOrders").textContent=orders.length;$("#rpRevenue").textContent=money(rev);$("#rpItems").textContent=items;$("#rpSuccess").textContent=orders.length?`${(delivered.length/orders.length*100).toFixed(1)}%`:"0%";$("#rpDelivered").textContent=delivered.length;$("#rpCancelled").textContent=cancelled.length;$("#rpCash").textContent=money(cash);$("#rpUpi").textContent=money(upi);$("#rpAov").textContent=money(aov);$("#rpDeliveryEarn").textContent=money(earn);const vm=new Map();orders.forEach(o=>parseItems(o).forEach(i=>{const vid=clean(inferItemVendor(i))||"unknown",x=vm.get(vid)||{orders:new Set(),items:0,value:0};x.orders.add(`${o._table}:${o.id}`);x.items+=itemQty(i);x.value+=itemQty(i)*itemPrice(i);vm.set(vid,x)}));$("#vendorReportBody").innerHTML=[...vm.entries()].sort((a,b)=>b[1].value-a[1].value).map(([id,x])=>`<tr><td>${esc(id==="unknown"?"Unassigned":vendorNameById(id))}</td><td>${x.orders.size}</td><td>${x.items}</td><td>${money(x.value)}</td></tr>`).join("")||`<tr><td colspan="4"><div class="empty">No vendor sales data</div></td></tr>`;$("#tableReportBody").innerHTML=PRODUCT_TABLES.map(t=>{const p=state.products.filter(x=>x._table===t),ins=p.filter(isAvailable).length,health=p.length?ins/p.length*100:0;return `<tr><td>${esc(t)}</td><td>${p.length}</td><td>${ins}</td><td>${p.length-ins}</td><td><div class="progressTrack"><div class="progressFill" style="width:${health}%"></div></div> ${health.toFixed(0)}%</td></tr>`}).join("");const dd=demandData();$("#reportDemandBody").innerHTML=dd.length?dd.slice(0,20).map(x=>{const p=demandProductRow(x);return `<tr><td><div class="reportProductCell">${p&&productImage(p)?`<img class="reportProductImg" src="${esc(productImage(p))}" alt="${esc(x.name)}" onerror="this.style.visibility='hidden'">`:`<div class="reportProductImg" style="display:flex;align-items:center;justify-content:center;color:#aaa"><i class="fa-solid fa-box"></i></div>`}<div class="name"><strong>${esc(x.name)}</strong><span>${esc(x.table)}</span></div></div></td><td>${x.units}</td><td>${x.orderCount}</td><td>${money(x.value)}</td></tr>`}).join(""):`<tr><td colspan="4"><div class="empty">No demand data</div></td></tr>`;const roster=partnerRoster();$("#riderReportBody").innerHTML=roster.length?roster.map(p=>`<tr><td class="name"><strong>${esc(p.name)}</strong><span>+91 ${esc(p.mobile)}</span></td><td>${p.delivered.length}</td><td>${p.active.length}</td><td>${money(p.earnings)}</td><td>${p.dutySeconds?formatSeconds(p.dutySeconds):"—"} · ${esc(p.dutyStatus)}</td></tr>`).join(""):`<tr><td colspan="5"><div class="empty">No rider data</div></td></tr>`;const statuses={};orders.forEach(o=>statuses[rowStatus(o)]=(statuses[rowStatus(o)]||0)+1);const sm=Math.max(1,...Object.values(statuses));$("#statusReportBars").innerHTML=Object.entries(statuses).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barRow"><div class="barLabel">${esc(k)}</div><div class="progressTrack"><div class="progressFill" style="width:${v/sm*100}%"></div></div><div class="barValue">${v}</div></div>`).join("")||`<div class="empty">No orders</div>`;const pm={Cash:orders.filter(o=>o._payment==="cash").length,UPI:orders.filter(o=>o._payment==="upi").length},pmax=Math.max(1,...Object.values(pm));$("#paymentReportBars").innerHTML=Object.entries(pm).map(([k,v])=>`<div class="barRow"><div class="barLabel">${k}</div><div class="progressTrack"><div class="progressFill" style="width:${v/pmax*100}%"></div></div><div class="barValue">${v}</div></div>`).join("")}
+function deliveryLookup(table,id){return state.delivery.find(d=>d._table===table&&clean(d.id)===clean(id))||null}
+function openDelivery(table,id,focusDispatch=false){
+ editingDelivery=deliveryLookup(table,id);
+ if(!editingDelivery)return;
+ const st=deliveryStatsObject(editingDelivery);
+ $("#deliveryModalSub").textContent=`#${orderId(editingDelivery)} · ${editingDelivery._payment.toUpperCase()} · ${editingDelivery._table}`;
+ $("#manageDeliveryStatus").value=clean(editingDelivery.delivery_status)||"assigned";
+ $("#manageDeliveryPartner").value=`${clean(editingDelivery.delivery_boy_name??"Waiting")}${editingDelivery.delivery_boy_mobile?` · ${editingDelivery.delivery_boy_mobile}`:""}`;
+ $("#deliveryDetail").innerHTML=`<div class="metaGrid">
+   <div class="meta"><span>Order</span><strong>#${esc(orderId(editingDelivery))}</strong></div>
+   <div class="meta"><span>Partner</span><strong>${esc(editingDelivery.delivery_boy_name??"Waiting")}</strong></div>
+   <div class="meta"><span>Mobile</span><strong>${esc(editingDelivery.delivery_boy_mobile??"—")}</strong></div>
+   <div class="meta"><span>Duty time</span><strong>${dutySecondsForRow(editingDelivery)?formatSeconds(dutySecondsForRow(editingDelivery)):"—"}</strong></div>
+   <div class="meta"><span>Duty status</span><strong>${esc(st.duty_status??"—")}</strong></div>
+   <div class="meta"><span>Earnings</span><strong>${money(editingDelivery.delivery_boy_earnings??0)}</strong></div>
+ </div>`;
+ fillDispatchPartnerSelect(editingDelivery);
+ const finalState=['delivered','cancelled','canceled'].includes(clean(editingDelivery.delivery_status).toLowerCase());
+ $("#dispatchDeliveryBtn").disabled=finalState || $("#dispatchPartnerSelect").disabled;
+ $("#dispatchDeliveryBtn").innerHTML=clean(editingDelivery.delivery_boy_mobile)
+   ? `<i class="fa-solid fa-arrow-right-arrow-left"></i> Reassign`
+   : `<i class="fa-solid fa-paper-plane"></i> Send`;
+ openModal("deliveryModal");
+ if(focusDispatch)setTimeout(()=>$("#dispatchPartnerSelect")?.focus(),60);
+}
+async function dispatchDeliveryToSelectedPartner(){
+ if(!editingDelivery)return;
+ const selectedMobile=mobile($("#dispatchPartnerSelect")?.value||"");
+ if(!selectedMobile){toast("Select a delivery partner first",true);return;}
+ const partner=approvedDispatchRoster().find(p=>p.mobile===selectedMobile);
+ if(!partner){toast("Selected partner is not approved",true);return;}
+ const status=clean(editingDelivery.delivery_status).toLowerCase();
+ if(['delivered','cancelled','canceled'].includes(status)){toast("Completed or cancelled delivery cannot be dispatched",true);return;}
+
+ const btn=$("#dispatchDeliveryBtn"),old=btn.innerHTML;
+ btn.disabled=true;
+ btn.innerHTML=`<i class="fa-solid fa-spinner fa-spin"></i> Sending`;
+
+ const deliveryUpdate={
+   delivery_boy_accepted:true,
+   delivery_boy_id:String(partner.partnerId),
+   delivery_boy_name:String(partner.name),
+   delivery_boy_mobile:String(partner.mobile),
+   delivery_status:"accepted"
+ };
+ const customerTable=editingDelivery._payment==="upi"?"upi_orders":"cash_delivery_orders";
+ const customerUpdate={
+   delivery_boy_accepted:true,
+   delivery_boy_id:String(partner.partnerId),
+   delivery_boy_name:String(partner.name),
+   delivery_boy_mobile:String(partner.mobile),
+   order_status:"delivery_boy_assigned"
+ };
+
+ try{
+   const result=await sb.from(editingDelivery._table).update(deliveryUpdate).eq("id",editingDelivery.id).select("*").maybeSingle();
+   if(result.error)throw result.error;
+   if(!result.data)throw new Error("Delivery order was not found");
+
+   const customer=await sb.from(customerTable).update(customerUpdate).eq("order_id",orderId(editingDelivery)).select("*").maybeSingle();
+   if(customer.error)throw new Error("Delivery assigned, but customer order sync failed: "+customer.error.message);
+
+   Object.assign(editingDelivery,result.data||deliveryUpdate);
+   const localOrder=state.orders.find(o=>o._payment===editingDelivery._payment&&orderId(o)===orderId(editingDelivery));
+   if(localOrder)Object.assign(localOrder,customer.data||customerUpdate);
+
+   renderDelivery();renderOrders();renderReports();renderOverview();
+   pushNotification("Order sent to delivery partner",`#${orderId(editingDelivery)} → ${partner.name} · +91 ${partner.mobile}`,"delivery");
+   toast(`Order sent to ${partner.name}`);
+   openDelivery(editingDelivery._table,editingDelivery.id,false);
+ }catch(error){
+   toast(error.message||"Could not send order",true);
+ }finally{
+   btn.disabled=false;
+   btn.innerHTML=old;
+ }
+}
+async function saveDeliveryAdminStatus(){
+ if(!editingDelivery)return;
+
+ const btn=$("#saveDeliveryStatus");
+ const newStatus=clean($("#manageDeliveryStatus").value).toLowerCase();
+ const deliveryTable=editingDelivery._table;
+ const customerTable=editingDelivery._payment==="upi"?"upi_orders":"cash_delivery_orders";
+ const oid=orderId(editingDelivery);
+
+ if(!newStatus){toast("Select a delivery status",true);return}
+
+ const oldHtml=btn?.innerHTML||"Update delivery status";
+ if(btn){
+   btn.disabled=true;
+   btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Updating';
+ }
+
+ try{
+   // Intermediate status updates must only write delivery_status.
+   // delivered additionally writes fields already used by the delivery app.
+   const update={delivery_status:newStatus};
+
+   if(newStatus==="delivered"){
+     update.payment_status="paid";
+     update.delivered_at=new Date().toISOString();
+   }
+
+   let result=null;
+
+   // Prefer exact row id when present.
+   if(editingDelivery.id!==null && editingDelivery.id!==undefined && clean(editingDelivery.id)!==""){
+     result=await sb
+       .from(deliveryTable)
+       .update(update)
+       .eq("id",editingDelivery.id)
+       .select("*")
+       .maybeSingle();
+
+     if(result.error){
+       // Some older delivery rows may not be safely addressable by id.
+       console.warn("Delivery id update failed, retrying by order_id:",result.error.message);
+     }
+   }
+
+   // Reliable fallback used by the delivery app itself.
+   if(!result || result.error || !result.data){
+     let q=sb
+       .from(deliveryTable)
+       .update(update)
+       .eq("order_id",oid);
+
+     const riderMobile=mobile(editingDelivery.delivery_boy_mobile);
+     if(riderMobile){
+       q=q.eq("delivery_boy_mobile",riderMobile);
+     }
+
+     const fallback=await q.select("*");
+     if(fallback.error){
+       captureAdminError(deliveryTable,fallback.error,"sql",`Update delivery status → ${newStatus}`);
+       throw fallback.error;
+     }
+
+     const rows=fallback.data||[];
+     if(!rows.length){
+       throw new Error("No matching delivery order was updated");
+     }
+
+     result={data:rows[0],error:null};
+   }
+
+   Object.assign(editingDelivery,result.data||update);
+
+   // Keep customer order status in sync.
+   const customerStatusMap={
+     assigned:"pending",
+     accepted:"delivery_boy_assigned",
+     picked_up:"packed",
+     on_the_way:"on_the_way",
+     delivered:"delivered",
+     cancelled:"cancelled"
+   };
+
+   const customerStatus=customerStatusMap[newStatus];
+   if(customerStatus){
+     const customerUpdate={order_status:customerStatus};
+     if(newStatus==="delivered"){
+       customerUpdate.payment_status="paid";
+     }
+
+     const cr=await sb
+       .from(customerTable)
+       .update(customerUpdate)
+       .eq("order_id",oid)
+       .select("*");
+
+     if(cr.error){
+       captureAdminError(customerTable,cr.error,"sql",`Sync customer order status → ${customerStatus}`);
+       throw new Error("Delivery updated, but customer order status sync failed: "+cr.error.message);
+     }
+
+     const customerRow=state.orders.find(
+       o=>o._payment===editingDelivery._payment && orderId(o)===oid
+     );
+     if(customerRow){
+       Object.assign(customerRow,customerUpdate);
+     }
+   }
+
+   // Update local delivery row immediately; no refresh.
+   const localDelivery=state.delivery.find(
+     d=>d._table===deliveryTable &&
+        (
+          String(d.id??"")===String(editingDelivery.id??"") ||
+          orderId(d)===oid
+        )
+   );
+   if(localDelivery){
+     Object.assign(localDelivery,result.data||update);
+   }
+
+   closeModal("deliveryModal");
+   renderDelivery();
+   renderOrders();
+   renderOverview();
+   renderReports();
+
+   pushNotification(
+     "Admin changed delivery status",
+     `#${oid} · ${newStatus}`,
+     "delivery"
+   );
+
+   toast(`✓ Delivery status updated to ${newStatus}`);
+ }catch(error){
+   console.error("Admin delivery status update error:",error);
+   toast(error.message||"Could not update delivery status",true);
+ }finally{
+   if(btn){
+     btn.disabled=false;
+     btn.innerHTML=oldHtml;
+   }
+ }
+
+ if(state.loaded || state.orders.length) renderGrowthReport();
+}
+
+function growthOrderDate(o){
+ const candidates=[
+   o.created_at,
+   o.order_date,
+   o.order_created_at,
+   o.placed_at,
+   o.createdAt,
+   o.updated_at
+ ];
+ for(const v of candidates){
+   if(!v)continue;
+   const d=new Date(v);
+   if(!Number.isNaN(d.getTime()))return d;
+ }
+ return null;
+}
+function growthDailyData(){
+ const map=new Map();
+
+ for(const o of state.orders){
+   const d=growthOrderDate(o);
+   if(!d)continue;
+
+   const parts=new Intl.DateTimeFormat("en-CA",{
+     timeZone:"Asia/Kolkata",
+     year:"numeric",
+     month:"2-digit",
+     day:"2-digit"
+   }).formatToParts(d);
+
+   const y=parts.find(p=>p.type==="year")?.value;
+   const m=parts.find(p=>p.type==="month")?.value;
+   const day=parts.find(p=>p.type==="day")?.value;
+   if(!y||!m||!day)continue;
+
+   const key=`${y}-${m}-${day}`;
+
+   if(!map.has(key)){
+     map.set(key,{
+       date:key,
+       orders:0,
+       revenue:0,
+       delivered:0,
+       cancelled:0
+     });
+   }
+
+   const r=map.get(key);
+   r.orders++;
+   r.revenue+=orderTotal(o);
+
+   const st=rowStatus(o);
+   if(st==="delivered")r.delivered++;
+   if(st==="cancelled"||st==="canceled")r.cancelled++;
+ }
+
+ return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+async function renderGrowthReport(){
+ const loading=$("#growthLoading");
+ const chartBox=$("#growthChartBox");
+
+ if(loading)loading.classList.add("show");
+ if(chartBox)chartBox.style.opacity=".35";
+
+ // Let browser paint spinner before doing the report calculation.
+ await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+
+ try{
+   let rows=growthDailyData();
+
+   // Fallback for older rows with uncommon timestamp formats.
+   if(!rows.length && state.orders.length){
+     const map=new Map();
+
+     for(const o of state.orders){
+       const values=[
+         o.created_at,
+         o.order_date,
+         o.order_created_at,
+         o.placed_at,
+         o.createdAt,
+         o.updated_at
+       ];
+
+       let d=null;
+
+       for(const raw of values){
+         if(raw===null || raw===undefined || raw==="")continue;
+
+         let test=new Date(raw);
+
+         if(Number.isNaN(test.getTime()) && typeof raw==="string"){
+           const normalized=raw
+             .replace(" ", "T")
+             .replace(/\.(\d{3})\d+/, ".$1");
+           test=new Date(normalized);
+         }
+
+         if(!Number.isNaN(test.getTime())){
+           d=test;
+           break;
+         }
+       }
+
+       if(!d)continue;
+
+       const key=new Intl.DateTimeFormat("en-CA",{
+         timeZone:"Asia/Kolkata",
+         year:"numeric",
+         month:"2-digit",
+         day:"2-digit"
+       }).format(d);
+
+       if(!map.has(key)){
+         map.set(key,{
+           date:key,
+           orders:0,
+           revenue:0,
+           delivered:0,
+           cancelled:0
+         });
+       }
+
+       const r=map.get(key);
+       r.orders++;
+       r.revenue+=orderTotal(o);
+
+       const st=rowStatus(o);
+       if(st==="delivered")r.delivered++;
+       if(st==="cancelled"||st==="canceled")r.cancelled++;
+     }
+
+     rows=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date));
+   }
+
+   if(!rows.length){
+     $("#grFirstDate").textContent="—";
+     $("#grDays").textContent="0";
+     $("#grBestDay").textContent="—";
+     $("#grBestOrders").textContent="0";
+     $("#grBestRevenue").textContent="₹0";
+
+     $("#growthTopDaysBody").innerHTML=
+       `<tr><td colspan="6"><div class="empty">No valid dated order rows found</div></td></tr>`;
+
+     if(growthChart){
+       growthChart.destroy();
+       growthChart=null;
+     }
+
+     return;
+   }
+
+   const first=rows[0];
+
+   const bestOrders=[...rows]
+     .sort((a,b)=>b.orders-a.orders || b.revenue-a.revenue)[0];
+
+   const bestRevenue=[...rows]
+     .sort((a,b)=>b.revenue-a.revenue || b.orders-a.orders)[0];
+
+   const displayDate=(value,withYear=true)=>{
+     const d=new Date(value+"T00:00:00");
+     return d.toLocaleDateString("en-IN",{
+       day:"2-digit",
+       month:"short",
+       ...(withYear?{year:"numeric"}:{})
+     });
+   };
+
+   $("#grFirstDate").textContent=displayDate(first.date,true);
+   $("#grDays").textContent=rows.length;
+   $("#grBestDay").textContent=displayDate(bestOrders.date,true);
+   $("#grBestOrders").textContent=bestOrders.orders;
+   $("#grBestRevenue").textContent=money(bestRevenue.revenue);
+
+   const top=[...rows]
+     .sort((a,b)=>b.orders-a.orders || b.revenue-a.revenue)
+     .slice(0,20);
+
+   $("#growthTopDaysBody").innerHTML=top.map((r,i)=>`
+     <tr>
+       <td><span class="growthRank">${i+1}</span></td>
+       <td>${displayDate(r.date,true)}</td>
+       <td><strong>${r.orders}</strong></td>
+       <td class="money">${money(r.revenue)}</td>
+       <td>${r.delivered}</td>
+       <td>${r.cancelled}</td>
+     </tr>
+   `).join("");
+
+   const canvas=$("#growthChart");
+
+   if(canvas && typeof Chart!=="undefined"){
+     if(growthChart){
+       growthChart.destroy();
+       growthChart=null;
+     }
+
+     growthChart=new Chart(canvas.getContext("2d"),{
+       type:"line",
+       data:{
+         labels:rows.map(r=>displayDate(r.date,false)),
+         datasets:[
+           {
+             label:"Orders",
+             data:rows.map(r=>r.orders),
+             yAxisID:"y",
+             tension:.25
+           },
+           {
+             label:"Revenue",
+             data:rows.map(r=>r.revenue),
+             yAxisID:"y1",
+             tension:.25
+           }
+         ]
+       },
+       options:{
+         responsive:true,
+         maintainAspectRatio:false,
+         interaction:{
+           mode:"index",
+           intersect:false
+         },
+         plugins:{
+           legend:{display:true}
+         },
+         scales:{
+           y:{
+             beginAtZero:true,
+             title:{
+               display:true,
+               text:"Orders"
+             }
+           },
+           y1:{
+             beginAtZero:true,
+             position:"right",
+             grid:{
+               drawOnChartArea:false
+             },
+             title:{
+               display:true,
+               text:"Revenue"
+             }
+           }
+         }
+       }
+     });
+   }
+
+ }catch(error){
+   console.error("Growth report error:",error);
+   captureAdminError("Growth Report",error,"js","Calculating all-time daily growth");
+   toast("Growth report calculation failed",true);
+
+ }finally{
+   if(loading)loading.classList.remove("show");
+   if(chartBox)chartBox.style.opacity="1";
+ }
+}
+
+function exportCompleteReport(){const orders=filterOrdersByPeriod(),rows=[["Order ID","Payment","Customer","Mobile","Total","Status","Vendor","Created At"]];orders.forEach(o=>rows.push([orderId(o),o._payment,customerName(o),customerMobile(o),orderTotal(o),rowStatus(o),vendorDisplayForOrder(o),orderDate(o)||""]));rows.push([],["TOP DEMAND PRODUCTS"],["Product","Table","Units","Orders","Value"]);demandData().forEach(x=>rows.push([x.name,x.table,x.units,x.orderCount,x.value]));rows.push([],["DELIVERY PARTNERS"],["Name","Mobile","Delivered","Active","Earnings","Duty Status","Duty Time"]);partnerRoster().forEach(p=>rows.push([p.name,p.mobile,p.delivered.length,p.active.length,p.earnings,p.dutyStatus,formatSeconds(p.dutySeconds)]));const csv=rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`cezoo-complete-report-${todayKey()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Complete report exported")}
+async function toggleProductStock(table,id){const p=productLookup(table,id);if(!p)return;const k=availabilityKey(p);if(!k){toast("This product table has no recognized stock column",true);return}const val=availabilityDb(p,!isAvailable(p));const {data,error}=await sb.from(table).update({[k]:val}).eq("id",id).select("*").maybeSingle();if(error){toast(error.message,true);return}Object.assign(p,data||{[k]:val});renderProducts();renderOverview();renderReports();toast(`${productName(p)} ${isAvailable(p)?"in stock":"out of stock"}`)}
+
+let editingVendorId=null;
+
+function openVendorManager(id=null){
+ editingVendorId=id?String(id):null;
+ const vendor=id?vendorById(id):null;
+ const login=vendor?loginByVendor(vendor):null;
+
+ $("#vendorModalTitle").textContent=vendor?"Edit Vendor":"Add Vendor";
+ $("#vendorModalSub").textContent=vendor
+   ? `Vendor ID ${vendor.id}${login?` · Login ID ${login.id}`:" · Login not linked"}`
+   : "Create vendor account and vendor login";
+
+ $("#vendorEditName").value=vendor?clean(vendor.vendor_name??vendor.name):"";
+ $("#vendorEditMobile").value=vendor?mobile(vendor.mobile??vendor.phone):"";
+ $("#vendorEditPassword").value=login?clean(login.password):"";
+ $("#vendorEditPassword").type="password";
+ $("#vendorPasswordToggle").textContent="Show";
+ $("#vendorEditStatus").value=vendor&&vendorOpen(vendor)?"open":"closed";
+
+ openModal("vendorManageModal");
+ setTimeout(()=>$("#vendorEditName")?.focus(),60);
+}
+
+async function saveVendorManager(){
+ const name=clean($("#vendorEditName").value);
+ const phone=mobile($("#vendorEditMobile").value);
+ const password=clean($("#vendorEditPassword").value);
+ const open=$("#vendorEditStatus").value==="open";
+ const btn=$("#saveVendorBtn");
+ if(!name){toast("Enter vendor name",true);return}
+ if(phone.length!==10){toast("Enter valid 10 digit mobile number",true);return}
+ if(!password){toast("Enter vendor password",true);return}
+
+ const oldHtml=btn.innerHTML;
+ btn.disabled=true;
+ btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Saving';
+
+ try{
+   if(editingVendorId){
+     const vendor=vendorById(editingVendorId);
+     if(!vendor)throw new Error("Vendor not found");
+
+     const oldMobile=mobile(vendor.mobile??vendor.phone);
+     const login=loginByVendor(vendor);
+     const [statusKey,statusValue]=vendorDb(vendor,open);
+
+     const vendorUpdates={};
+     const nameKey=firstKey(vendor,["vendor_name","name"])||"vendor_name";
+     const mobileKey=firstKey(vendor,["mobile","phone"])||"mobile";
+     vendorUpdates[nameKey]=name;
+     vendorUpdates[mobileKey]=phone;
+     vendorUpdates[statusKey]=statusValue;
+
+     const vr=await sb.from("vendors").update(vendorUpdates).eq("id",vendor.id).select("*").maybeSingle();
+     if(vr.error){captureAdminError("vendors",vr.error,"sql","Update vendor");throw vr.error}
+     if(!vr.data)throw new Error("Vendor row was not updated");
+
+     let updatedLogin=null;
+     if(login){
+       const loginUpdates={
+         vendor_name:name,
+         mobile:phone,
+         password:password,
+         store_status:open?"open":"closed"
+       };
+       const lr=await sb.from("vendor_login").update(loginUpdates).eq("id",login.id).select("*").maybeSingle();
+       if(lr.error){captureAdminError("vendor_login",lr.error,"sql","Update vendor login");throw lr.error}
+       updatedLogin=lr.data;
+     }else{
+       const lr=await sb.from("vendor_login").insert({
+         vendor_name:name,
+         mobile:phone,
+         password:password,
+         store_status:open?"open":"closed"
+       }).select("*").maybeSingle();
+       if(lr.error){captureAdminError("vendor_login",lr.error,"sql","Create missing vendor login");throw lr.error}
+       updatedLogin=lr.data;
+     }
+
+     Object.assign(vendor,vr.data);
+     if(login&&updatedLogin)Object.assign(login,updatedLogin);
+     else if(updatedLogin)state.vendorLogins.push(updatedLogin);
+
+     // If mobile changed, matching remains correct because both records were updated.
+     renderStores();renderVendors();renderProducts();renderReports();
+     pushNotification("Vendor updated",`${name} · +91 ${phone}`,"vendor");
+     closeModal("vendorManageModal");
+     toast("✓ Vendor updated");
+   }else{
+     const duplicateVendor=state.vendors.find(v=>mobile(v.mobile??v.phone)===phone);
+     const duplicateLogin=state.vendorLogins.find(v=>mobile(v.mobile??v.phone)===phone);
+     if(duplicateVendor||duplicateLogin)throw new Error("A vendor with this mobile number already exists");
+
+     const vr=await sb.from("vendors").insert({
+       vendor_name:name,
+       mobile:phone,
+       status:open?"open":"closed"
+     }).select("*").maybeSingle();
+     if(vr.error){captureAdminError("vendors",vr.error,"sql","Add vendor");throw vr.error}
+     if(!vr.data)throw new Error("Vendor was not created");
+
+     const lr=await sb.from("vendor_login").insert({
+       vendor_name:name,
+       mobile:phone,
+       password:password,
+       store_status:open?"open":"closed"
+     }).select("*").maybeSingle();
+
+     if(lr.error){
+       captureAdminError("vendor_login",lr.error,"sql","Add vendor login");
+       // Keep the vendor row; error panel will clearly show the login issue.
+       state.vendors.push(vr.data);
+       renderStores();renderVendors();
+       throw new Error("Vendor created, but vendor login could not be created: "+lr.error.message);
+     }
+
+     state.vendors.push(vr.data);
+     if(lr.data)state.vendorLogins.push(lr.data);
+     renderStores();renderVendors();renderReports();
+     pushNotification("Vendor added",`${name} · +91 ${phone}`,"vendor");
+     closeModal("vendorManageModal");
+     toast("✓ Vendor added");
+   }
+ }catch(error){
+   toast(error.message||"Could not save vendor",true);
+ }finally{
+   btn.disabled=false;
+   btn.innerHTML=oldHtml;
+ }
+}
+
+async function toggleVendor(id,on){
+ const v=vendorById(id);
+ if(!v)return;
+ const [k,val]=vendorDb(v,on);
+ try{
+   const {data,error}=await sb.from("vendors").update({[k]:val}).eq("id",id).select("*").maybeSingle();
+   if(error){captureAdminError("vendors",error,"sql","Change vendor store availability");throw error}
+   Object.assign(v,data||{[k]:val});
+
+   const login=loginByVendor(v);
+   if(login){
+     const lr=await sb.from("vendor_login").update({store_status:on?"open":"closed"}).eq("id",login.id).select("*").maybeSingle();
+     if(lr.error){captureAdminError("vendor_login",lr.error,"sql","Sync vendor login store_status")}
+     else if(lr.data)Object.assign(login,lr.data);
+   }
+
+   renderStores();renderVendors();
+   pushNotification(on?"Store opened":"Store closed",`${v.vendor_name??v.name??"Vendor"}`,"vendor");
+   toast(`✓ ${v.vendor_name??"Vendor"} ${on?"opened":"closed"}`);
+ }catch(error){
+   toast(error.message||"Store update failed",true);
+ }
+}
+async function updateApplication(id,status){const {data,error}=await sb.from("delivery_partner_applications").update({status}).eq("id",id).select("*").maybeSingle();if(error){toast(error.message,true);return}const i=state.applications.findIndex(a=>clean(a.id)===clean(id));if(i>=0)state.applications[i]=data;renderDelivery();pushNotification("Partner application updated",`${data?.full_name??data?.mobile??id} ${status}`,"delivery");toast(`Application ${status}`)}
+function openModal(id){$("#"+id).classList.add("open")} function closeModal(id){$("#"+id).classList.remove("open")}
+function openProduct(table,id){const p=productLookup(table,id);if(!p)return;editingProduct=p;$("#editProductSub").textContent=`${productName(p)} · ${table} · ID ${id}`;$("#editPrice").value=priceKey(p)?p[priceKey(p)]:"";$("#editQty").value=qtyKey(p)?p[qtyKey(p)]:"";const copy={...p};delete copy._table;$("#editProductJson").value=JSON.stringify(copy,null,2);openModal("editProductModal")}
+async function saveProduct(){if(!editingProduct)return;let json;try{json=JSON.parse($("#editProductJson").value)}catch(e){toast("Advanced JSON is invalid",true);return}delete json.id;delete json.created_at;const pk=priceKey(editingProduct),qk=qtyKey(editingProduct);if(pk&&$("#editPrice").value!=="")json[pk]=typeof editingProduct[pk]==="number"?Number($("#editPrice").value):$("#editPrice").value;if(qk&&$("#editQty").value!=="")json[qk]=$("#editQty").value;const {data,error}=await sb.from(editingProduct._table).update(json).eq("id",editingProduct.id).select("*").maybeSingle();if(error){toast(error.message,true);return}Object.assign(editingProduct,data||json);closeModal("editProductModal");renderProducts();renderReports();toast("Product updated")}
+async function insertProduct(){let row;try{row=JSON.parse($("#addProductJson").value)}catch(e){toast("Product JSON is invalid",true);return}const table=$("#addProductTable").value;const {data,error}=await sb.from(table).insert(row).select("*").maybeSingle();if(error){toast(error.message,true);return}if(data)state.products.push({...data,_table:table});closeModal("addProductModal");renderProducts();renderOverview();renderReports();toast("Product added")}
+async function insertVendor(){const row={vendor_name:clean($("#newVendorName").value),mobile:mobile($("#newVendorMobile").value),status:$("#newVendorStatus").value};if(!row.vendor_name||row.mobile.length!==10){toast("Enter vendor name and valid 10-digit mobile",true);return}let {data,error}=await sb.from("vendors").insert(row).select("*").maybeSingle();if(error&&/vendor_name|status|schema cache|column/i.test(error.message||"")){const retry=await sb.from("vendors").insert({vendor_name:row.vendor_name,mobile:row.mobile}).select("*").maybeSingle();data=retry.data;error=retry.error}if(error){toast(error.message,true);return}if(data)state.vendors.push(data);closeModal("addVendorModal");renderVendors();renderStores();renderOverview();toast("Vendor added")}
+
+async function hydrateOrderProducts(items){
+ const grouped=new Map();
+
+ items.forEach(i=>{
+   const table=itemTable(i);
+   const id=itemId(i);
+
+   if(!table || id===null || id===undefined)return;
+   if(productLookup(table,id))return;
+   if(!PRODUCT_TABLES.includes(table))return;
+
+   if(!grouped.has(table))grouped.set(table,new Set());
+   grouped.get(table).add(String(id));
+ });
+
+ for(const [table,idsSet] of grouped.entries()){
+   const ids=[...idsSet];
+   if(!ids.length)continue;
+
+   try{
+     const {data,error}=await sb
+       .from(table)
+       .select("*")
+       .in("id",ids);
+
+     if(error){
+       console.warn("Order product lookup failed:",table,error);
+       continue;
+     }
+
+     (data||[]).forEach(row=>{
+       const exists=state.products.find(
+         p=>p._table===table && String(p.id)===String(row.id)
+       );
+       if(exists)Object.assign(exists,row);
+       else state.products.push({...row,_table:table});
+     });
+   }catch(err){
+     console.warn("Order product lookup error:",table,err);
+   }
+ }
+}
+
+async function openOrder(table,id){
+ const o=state.orders.find(x=>x._table===table&&clean(x.id)===clean(id));
+ if(!o)return;
+ editingOrder=o;
+ $("#orderModalSub").textContent=`${table} · #${orderId(o)}`;
+ $("#manageOrderStatus").value=rowStatus(o);
+
+ const items=parseItems(o);
+
+ // Fetch missing product rows so real name, price and image are available.
+ await hydrateOrderProducts(items);
+
+ const storedItemTotal=orderItemTotal(o);
+ const calculatedItemTotal=items.reduce((sum,i)=>sum+orderItemLineTotal(i),0);
+ const itemTotal=storedItemTotal>0?storedItemTotal:calculatedItemTotal;
+ const lowCart=orderLowCartFee(o);
+ const deliveryFee=Number(o.delivery_fee??o.delivery_charge??o.delivery_pay??0)||0;
+ const handlingFee=Number(o.handling_fee??o.handling_charge??o.handling_pay??0)||0;
+ const deliveryTip=Number(o.delivery_tip??o.delivery_partner_tip??o.tip??0)||0;
+
+ $("#orderDetail").innerHTML=`
+   <div class="grid2">
+     <div class="meta"><span>Customer</span><strong>${esc(customerName(o))}</strong></div>
+     <div class="meta"><span>Mobile</span><strong>${esc(customerMobile(o))}</strong></div>
+     <div class="meta"><span>Total</span><strong>${money(orderTotal(o))}</strong></div>
+     <div class="meta"><span>Vendor</span><strong>${esc(vendorDisplayForOrder(o))}</strong></div>
+   </div>
+
+   <div class="orderAddressBox">
+     <div class="addressText"><span>Customer Address</span><strong>${esc(customerAddress(o)||"Address not available")}</strong></div>
+     ${orderDirectionsUrl(o)?`<button class="orderDirectionBtn" title="Open directions" onclick="openOrderDirections('${esc(o._table)}','${esc(o.id)}')"><i class="fa-solid fa-location-arrow"></i></button>`:""}
+   </div>
+
+   <div style="margin-top:12px;font-size:10px;font-weight:800">Items (${items.length})</div>
+
+   <div style="margin-top:7px">
+     ${
+       items.map(i=>{
+         const img=itemImageForOrderItem(i);
+         const qty=Number(i.quantity??i.qty??i.ordered_qty??1)||1;
+         const unitPrice=orderItemUnitPrice(i);
+         const lineTotal=orderItemLineTotal(i);
+         return `
+         <div class="orderItemRow">
+           ${img?`<img class="orderItemImage" src="${esc(img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;orderItemNoImage&quot;><i class=&quot;fa-regular fa-image&quot;></i></div>'">`:`<div class="orderItemNoImage"><i class="fa-regular fa-image"></i></div>`}
+           <div class="orderItemInfo">
+             <strong>${esc(itemName(i))}</strong>
+             <p>Qty ${esc(qty)} · Unit price ${money(unitPrice)}${clean(i.product_table??i.table_name??"")?` · ${esc(i.product_table??i.table_name)}`:""}</p>
+           </div>
+           <div class="orderItemPrice">${money(lineTotal)}</div>
+         </div>`
+       }).join("")
+       || `<div class="empty">No item array in this row</div>`
+     }
+   </div>
+
+   <div style="margin-top:14px;font-size:10px;font-weight:800">Bill Details</div>
+
+   <div style="
+     margin-top:8px;
+     border:1px solid var(--line);
+     border-radius:13px;
+     overflow:hidden;
+     background:#fff;
+   ">
+     <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f3;font-size:10px">
+       <span class="muted">Item Total</span>
+       <strong>${money(itemTotal)}</strong>
+     </div>
+
+     <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f3;font-size:10px">
+       <span class="muted">Delivery Fee</span>
+       <strong>${money(deliveryFee)}</strong>
+     </div>
+
+     <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f3;font-size:10px">
+       <span class="muted">Handling Fee</span>
+       <strong>${money(handlingFee)}</strong>
+     </div>
+
+     ${
+       lowCart>0
+         ? `
+           <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f3;font-size:10px">
+             <span class="muted">Low Cart</span>
+             <strong>${money(lowCart)}</strong>
+           </div>
+         `
+         : ""
+     }
+
+     <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f3;font-size:10px">
+       <span class="muted">Delivery Tip</span>
+       <strong>${money(deliveryTip)}</strong>
+     </div>
+
+     <div style="display:flex;justify-content:space-between;gap:12px;padding:12px;font-size:11px">
+       <span style="font-weight:800">Total</span>
+       <strong>${money(orderTotal(o))}</strong>
+     </div>
+   </div>
+ `;
+ openModal("orderModal");
+}
+async function saveOrderStatus(){if(!editingOrder)return;const status=$("#manageOrderStatus").value;let {data,error}=await sb.from(editingOrder._table).update({order_status:status}).eq("id",editingOrder.id).select("*").maybeSingle();if(error&&/order_status|schema cache|column/i.test(error.message||"")){const retry=await sb.from(editingOrder._table).update({status}).eq("id",editingOrder.id).select("*").maybeSingle();data=retry.data;error=retry.error}if(error){toast(error.message,true);return}Object.assign(editingOrder,data||{order_status:status});closeModal("orderModal");renderOrders();renderOverview();renderReports();toast("Order status updated")}
+async function saveStatusBar(){const current=state.statusBar||{id:1};const row={is_visible:$("#appOpenSwitch").classList.contains("on"),status_type:$("#appStatusType").value,message:$("#appStatusMessage").value};let result;if(state.statusBar)result=await sb.from("cezoo_status_bar").update(row).eq("id",current.id).select("*").maybeSingle();else result=await sb.from("cezoo_status_bar").insert({id:1,...row}).select("*").maybeSingle();if(result.error&&/message|schema cache|column/i.test(result.error.message||"")){const simple={is_visible:row.is_visible,status_type:row.status_type};result=state.statusBar?await sb.from("cezoo_status_bar").update(simple).eq("id",current.id).select("*").maybeSingle():await sb.from("cezoo_status_bar").insert({id:1,...simple}).select("*").maybeSingle()}if(result.error){toast(result.error.message,true);return}state.statusBar=result.data||{...current,...row};renderStores();toast("CEZOO status updated")}
+function goVendorProducts(id){showPage("products");$("#productSearch").value=vendorNameById(id);renderProducts()}
+function showPage(name){$$('.page').forEach(x=>x.classList.remove('active'));$("#"+name+"Page").classList.add('active');$$('.navBtn').forEach(x=>x.classList.toggle('active',x.dataset.page===name));const info={overview:["Overview","Live CEZOO operations across orders, vendors, stores and products"],orders:["Orders","Manage customer orders in realtime"],stores:["Stores","Open, close and control CEZOO availability"],vendors:["Vendors","Vendor accounts, stores and performance"],products:["Products","Stock, price, quantity and product data"],demand:["Demand","High-demand products, category demand and stock risk"],delivery:["Delivery","Partner applications and delivery activity"],reports:["Reports","Sales, vendor and catalog performance"],inbox:["Requests & Issues","Product suggestions, reported issues and food business registrations"],errors:["Errors","Supabase SQL, schema, RLS, realtime and JavaScript errors"],notifications:["Notifications","Realtime operational alerts"]}[name];$("#pageTitle").textContent="CEZOO";$("#pageSub").textContent="";$("#sidebar").classList.remove("open");if(name==="overview")setTimeout(renderCharts,30);if(name==="reports")setTimeout(()=>renderGrowthReport(),30)}
+function handleRealtime(table,payload,type){const ev=payload.eventType,newRow=payload.new,oldRow=payload.old;if(PRODUCT_TABLES.includes(table)){if(ev==="INSERT"&&newRow)state.products.push({...newRow,_table:table});else if(ev==="UPDATE"&&newRow){const i=state.products.findIndex(p=>p._table===table&&clean(p.id)===clean(newRow.id));if(i>=0)state.products[i]={...state.products[i],...newRow,_table:table};else state.products.push({...newRow,_table:table})}else if(ev==="DELETE"&&oldRow)state.products=state.products.filter(p=>!(p._table===table&&clean(p.id)===clean(oldRow.id)));pushNotification(`Product ${ev.toLowerCase()}`,`${table} · ${productName(newRow||oldRow||{})}`,"product");renderProducts();renderOverview();renderReports();return}
+ if(["cash_delivery_orders","upi_orders"].includes(table)){const payment=table==="upi_orders"?"upi":"cash";if(ev==="INSERT"&&newRow)state.orders.unshift({...newRow,_table:table,_payment:payment});else if(ev==="UPDATE"&&newRow){const i=state.orders.findIndex(o=>o._table===table&&clean(o.id)===clean(newRow.id));if(i>=0)state.orders[i]={...state.orders[i],...newRow,_table:table,_payment:payment}}else if(ev==="DELETE"&&oldRow)state.orders=state.orders.filter(o=>!(o._table===table&&clean(o.id)===clean(oldRow.id)));pushNotification(ev==="INSERT"?"New order received":"Order updated",`#${orderId(newRow||oldRow||{})} · ${payment.toUpperCase()} · ${rowStatus(newRow||oldRow||{})}`,"order");renderOrders();renderOverview();renderReports();return}
+ if(["delivery_cash_orders","delivery_upi_orders"].includes(table)){const payment=table.includes("upi")?"upi":"cash";if(ev==="INSERT"&&newRow)state.delivery.unshift({...newRow,_table:table,_payment:payment});else if(ev==="UPDATE"&&newRow){const i=state.delivery.findIndex(o=>o._table===table&&clean(o.id)===clean(newRow.id));if(i>=0)state.delivery[i]={...state.delivery[i],...newRow,_table:table,_payment:payment};else state.delivery.unshift({...newRow,_table:table,_payment:payment})}else if(ev==="DELETE"&&oldRow)state.delivery=state.delivery.filter(o=>!(o._table===table&&clean(o.id)===clean(oldRow.id)));pushNotification("Delivery updated",`#${orderId(newRow||oldRow||{})} · ${clean((newRow||oldRow||{}).delivery_status)||ev.toLowerCase()}`,"delivery");renderDelivery();renderOrders();renderReports();return}
+ if(table==="vendors"){if(ev==="INSERT"&&newRow)state.vendors.push(newRow);else if(ev==="UPDATE"&&newRow){const i=state.vendors.findIndex(v=>clean(v.id)===clean(newRow.id));if(i>=0)state.vendors[i]={...state.vendors[i],...newRow};else state.vendors.push(newRow)}else if(ev==="DELETE"&&oldRow)state.vendors=state.vendors.filter(v=>clean(v.id)!==clean(oldRow.id));pushNotification("Vendor updated",clean((newRow||oldRow||{}).vendor_name)||`Vendor ${ev.toLowerCase()}`,"vendor");renderVendors();renderStores();renderOverview();renderReports();return}
+ if(table==="vendor_login"){if(ev==="INSERT"&&newRow)state.vendorLogins.push(newRow);else if(ev==="UPDATE"&&newRow){const i=state.vendorLogins.findIndex(v=>clean(v.id)===clean(newRow.id));if(i>=0)state.vendorLogins[i]={...state.vendorLogins[i],...newRow}}renderVendors();renderStores();return}
+ if(table==="delivery_partner_applications"){if(ev==="INSERT"&&newRow)state.applications.unshift(newRow);else if(ev==="UPDATE"&&newRow){const i=state.applications.findIndex(v=>clean(v.id)===clean(newRow.id));if(i>=0)state.applications[i]={...state.applications[i],...newRow}}pushNotification("Delivery application",`${clean((newRow||oldRow||{}).full_name)||"Applicant"} · ${ev.toLowerCase()}`,"delivery");renderDelivery();return}
+ if(table==="product_suggestions"){if(ev==="INSERT"&&newRow)state.productSuggestions.unshift(newRow);pushNotification("New product suggestion",`${clean(newRow?.product_name)||"Product"}${newRow?.brand_name?` · ${newRow.brand_name}`:""}`,"suggestion");renderInbox();return}
+ if(table===state.reportedIssuesTable){if(ev==="INSERT"&&newRow){const r=normalizeIssueRow(newRow);const t=r.created_at?new Date(r.created_at).getTime():Date.now();if(!Number.isFinite(t)||t>=Date.now()-12*60*60*1000)state.reportedIssues.unshift(r);}pushNotification("Reported issue",`${clean(newRow?.issue_type)||"Issue"}${newRow?.order_id?` · Order #${newRow.order_id}`:""}`,"issue");renderInbox();return}
+ if(table===state.foodRegistrationsTable){if(ev==="INSERT"&&newRow)state.foodRegistrations.unshift(normalizeFoodRegistrationRow(newRow));pushNotification("Food business registration",`${clean(newRow?.brand_name)||clean(newRow?.owner_name)||"New business"} · ${clean(newRow?.business_type)||"Registration"}`,"registration");renderInbox();return}
+ if(table==="cezoo_status_bar"&&newRow){state.statusBar=newRow;pushNotification("Store status changed",`${newRow.status_type||"status"} · ${newRow.is_visible?"visible":"hidden"}`,"vendor");renderStores()}}
+function startRealtime(){state.channels.forEach(c=>{try{sb.removeChannel(c)}catch(e){}});state.channels=[];const tables=[...new Set([...PRODUCT_TABLES,"cash_delivery_orders","upi_orders","delivery_cash_orders","delivery_upi_orders","vendors","vendor_login","delivery_partner_applications","cezoo_status_bar","product_suggestions",state.reportedIssuesTable,state.foodRegistrationsTable].filter(Boolean))];tables.forEach(t=>{const ch=sb.channel(`cezoo_admin_${t}_${Date.now()}`).on("postgres_changes",{event:"*",schema:"public",table:t},p=>handleRealtime(t,p)).subscribe(s=>{if(s==="CHANNEL_ERROR"){setConn("error","Realtime error");captureAdminError(t,{message:"Realtime channel error"},"sql","Supabase Realtime subscription")};if(s==="SUBSCRIBED")setConn("online","Live with Supabase")});state.channels.push(ch)})}
+function initFilters(){PRODUCT_TABLES.forEach(t=>{$("#productTableFilter").insertAdjacentHTML("beforeend",`<option value="${esc(t)}">${esc(t)}</option>`);$("#addProductTable").insertAdjacentHTML("beforeend",`<option value="${esc(t)}">${esc(t)}</option>`)})}
+function bind(){$$('.navBtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");$$("[data-kpi-eye]").forEach(b=>b.onclick=()=>toggleKpiPrivacy(b.dataset.kpiEye));["orderSearch","orderPayment","orderStatus"].forEach(id=>$("#"+id).addEventListener(id==="orderSearch"?"input":"change",renderOrders));$("#vendorSearch").addEventListener("input",renderVendors);$("#saveVendorBtn").onclick=saveVendorManager;$("#vendorPasswordToggle").onclick=()=>{const i=$("#vendorEditPassword"),hidden=i.type==="password";i.type=hidden?"text":"password";$("#vendorPasswordToggle").textContent=hidden?"Hide":"Show"};$("#vendorEditMobile").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10)});["productSearch","productTableFilter","productStockFilter"].forEach(id=>$("#"+id).addEventListener(id==="productSearch"?"input":"change",renderProducts));$("#appOpenSwitch").onclick=()=>$("#appOpenSwitch").classList.toggle("on");$("#saveAppStatus").onclick=saveStatusBar;$("#addProductBtn").onclick=()=>openModal("addProductModal");$("#addVendorBtn").onclick=()=>openVendorManager();$("#saveProductEdit").onclick=saveProduct;$("#insertProduct").onclick=insertProduct;$("#insertVendor").onclick=insertVendor;$("#saveOrderStatus").onclick=saveOrderStatus;$("#dispatchDeliveryBtn").onclick=dispatchDeliveryToSelectedPartner;$("#saveDeliveryStatus").onclick=saveDeliveryAdminStatus;$$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));$$('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));$("#clearNotifications").onclick=()=>{state.notifications=[];localStorage.removeItem("cezoo_full_admin_notifications");renderNotifications();toast("Notifications cleared")};$("#notifyPermission").onclick=async()=>{if(!("Notification" in window)){toast("Browser notifications not supported",true);return}const p=await Notification.requestPermission();toast(p==="granted"?"Browser alerts enabled":"Notification permission not granted",p!=="granted")};if($("#clearErrors"))$("#clearErrors").onclick=()=>{state.errors=[];localStorage.removeItem("cezoo_admin_errors");renderErrors();toast("Errors cleared")}}
+window.openProduct=openProduct;window.openOrder=openOrder;window.openDelivery=openDelivery;window.sendOrderFromOrdersPage=sendOrderFromOrdersPage;window.openVendorManager=openVendorManager;window.dispatchDeliveryToSelectedPartner=dispatchDeliveryToSelectedPartner;window.toggleProductStock=toggleProductStock;window.toggleVendor=toggleVendor;window.updateApplication=updateApplication;window.goVendorProducts=goVendorProducts;
+(async function(){initFilters();bind();renderNotifications();renderErrors();renderInbox();renderKpiPrivacy();await loadAll();startRealtime()})();
+</script>
+<script>
+
+/* CEZOO ADMIN BOTTOM NAV BRIDGE */
+(function(){
+  const bottomButtons=[...document.querySelectorAll(".cezooAdminBottomBtn")];
+
+  function syncBottomNav(page){
+    bottomButtons.forEach(btn=>{
+      btn.classList.toggle("active",btn.dataset.bottomPage===page);
+    });
+  }
+
+  bottomButtons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const page=btn.dataset.bottomPage;
+      const original=document.querySelector(`.navBtn[data-page="${page}"]`);
+
+      if(original){
+        original.click();
+      }else{
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+        document.getElementById(page+"Page")?.classList.add("active");
+      }
+
+      syncBottomNav(page);
+    });
+  });
+
+  document.querySelectorAll(".navBtn[data-page]").forEach(btn=>{
+    btn.addEventListener("click",()=>syncBottomNav(btn.dataset.page));
+  });
+
+  document.querySelectorAll("[data-go]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      setTimeout(()=>{
+        const active=document.querySelector(".page.active");
+        if(active?.id) syncBottomNav(active.id.replace(/Page$/,""));
+      },0);
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
